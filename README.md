@@ -1,7 +1,7 @@
 # CanalotuUefi
 
-此代码库是无需edk2构建系统的UEFI库，使用BSD-2-Clause-Patent进行开源。  
-CanalotuUefi基于edk2，使用C++重写，适用于MSVC，仅支持x64.  
+CanalotuUefi是基于edk2的无需edk2构建系统的UEFI库，使用C++重写，适用于MSVC，仅支持x64。  
+使用BSD-2-Clause-Patent进行开源。  
 
 更新进度取决于我的需求。  
 
@@ -34,14 +34,14 @@ VOID EFIAPI ProcessLibraryDestructorList(IN EFI_HANDLE ImageHandle, IN EFI_SYSTE
 （5）删除 WIndows运行库目录  
 
 #### 2.2 C/C++
-2.2.1 常规
-（1）附加包含目录 = $(SolutionDir)Uefi\Include  
-（2）[Release]调试信息格式 = 无  
+2.2.1 常规  
+（1）附加包含目录 = $(SolutionDir)CanalotuUefi\MdePkg\Include\  
+（2）调试信息格式 = 程序数据库 (/Zi)  
 （3）公共语言运行时支持 = 无公共语言运行时支持  
 （4）使用Windows运行时扩展 = 否  
 （5）警告等级 = 启用所有警告（/Wall）  
 （6）SDL检查 = 否（/sdl-）  
-2.2.2 优化
+2.2.2 优化  
 （1）优选大小速度 = 代码速度优先（/Ot）  
 2.2.3 预处理器  
 （1）删除 预处理器定义  
@@ -54,16 +54,19 @@ VOID EFIAPI ProcessLibraryDestructorList(IN EFI_HANDLE ImageHandle, IN EFI_SYSTE
 （2）将WChar_t视为内置类型 = 否（/Zc:wchar_t-）  
 （3）启用运行时类型信息 = 否（/GR-）  
 （4）OpenMP支持 = 否（/openmp-）  
-（5）C++语言标准 = ISO C++20标准（/std:c++20）  
+（5）C++语言标准 = ISO C++23标准（/std:c++23）  
 （6）C语言标准 = ISO C17标准（/std:c17）  
 2.2.6 高级  
-（1）禁用特定警告 = 5045  
+（1）禁用特定警告 = 5045;4820;4514  
+2.2.7 命令行  
+/utf-8  
 
 #### 2.3 链接器
 2.3.1 常规  
 （1）[Release]启用增量链接 = 否（/INCREMENTAL:NO）  
 2.3.2 输入  
-（1）忽略所有默认库 = 是 (/NODEFAULTLIB)  
+（1）删除 附加依赖项
+（2）忽略所有默认库 = 是 (/NODEFAULTLIB)  
 2.3.3 清单文件  
 （1）生成清单 = 否 (/MANIFEST:NO)  
 （2）启用用户账户控制(UAC) = 否 (/MANIFESTUAC:NO)  
@@ -71,13 +74,10 @@ VOID EFIAPI ProcessLibraryDestructorList(IN EFI_HANDLE ImageHandle, IN EFI_SYSTE
 （1）[Release]生成调试信息 = 否  
 2.3.5 系统  
 （1）子系统 = EFI 应用程序 (/SUBSYSTEM:EFI_APPLICATION)  
-2.3.6 优化  
-（1）引用 = 否 (/OPT:NOREF)  
-（2）启用COMDAT折叠 = 否 (/OPT:NOICF)  
-2.3.7 Windows元数据  
+2.3.6 Windows元数据  
 （1）生成Windows元数据 = 否 (/WINMD:NO)  
-2.3.8 高级  
-（1）入口点 = EfiMain  
+2.3.7 高级  
+（1）入口点 = UefiMain  
 （2）基址 = 0  
 （3）随机基址 = 否 (/DYNAMICBASE:NO)  
 （4）固定基址 = 否 (/FIXED:NO)  
