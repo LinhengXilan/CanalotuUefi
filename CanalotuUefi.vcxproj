@@ -137,6 +137,9 @@
     <ClInclude Include="MdePkg\Include\Uefi\UefiMultiPhase.h" />
     <ClInclude Include="MdePkg\Include\Uefi\UefiSpec.h" />
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="MdePkg\Library\UefiLib\UefiLib.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
