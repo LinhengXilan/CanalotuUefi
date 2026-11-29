@@ -14,4 +14,36 @@
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="MdePkg\CanalotuUefiOptions.props" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MdePkg\Include\Uefi.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Uefi\UefiBaseType.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Base.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\ProcessorBind.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Uefi\UefiSpec.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Uefi\UefiMultiPhase.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Protocol\SimpleTextIn.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Protocol\SimpleTextOut.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Protocol\DevicePath.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+  </ItemGroup>
 </Project>
