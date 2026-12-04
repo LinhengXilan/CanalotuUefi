@@ -1,17 +1,17 @@
 /**
- * @file Uefi/UefiBaseType.h
+ * @file Include/Uefi/UefiBaseType.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  * 
- * @brief 定义在UEFI中用到的数据类型和常量
+ * @brief 定义在UEFI中用到的数据类型和常量。
  * 
  * @copyright Copyright (c) 2006 - 2021, Intel Corporation. All rights reserved.<BR>
- *	          Portions copyright (c) 2011 - 2016, ARM Ltd. All rights reserved.<BR>
- *	          Copyright (c) 2020, Hewlett Packard Enterprise Development LP. All rights reserved.<BR>
- *	          Copyright (c) 2022, Loongson Technology Corporation Limited. All rights reserved.<BR>
- *	          Copyright (c) 2026 LinhengXilan.
- *	          SPDX-License-Identifier: BSD-2-Clause-Patent
+ *            Portions copyright (c) 2011 - 2016, ARM Ltd. All rights reserved.<BR>
+ *            Copyright (c) 2020, Hewlett Packard Enterprise Development LP. All rights reserved.<BR>
+ *            Copyright (c) 2022, Loongson Technology Corporation Limited. All rights reserved.<BR>
+ *            Copyright (c) 2026 LinhengXilan.
+ *            SPDX-License-Identifier: BSD-2-Clause-Patent
  */
   
 #ifndef __UEFI_UEFIBASETYPE_H__
@@ -25,7 +25,7 @@
 using EFI_GUID = GUID;
 
 /**
- * @brief EFI API的函数返回状态
+ * @brief EFI API的函数返回状态。
  */
 using EFI_STATUS = RETURN_STATUS;
 
@@ -40,31 +40,30 @@ using EFI_HANDLE = VOID*;
 using EFI_EVENT = VOID*;
 
 /**
- * @brief 任务优先级
+ * @brief 任务优先级。
  */
 using EFI_TPL = UINTN;
 
 /**
- * @brief 64位物理内存地址
+ * @brief 64位物理内存地址。
  */
 using EFI_PHYSICAL_ADDRESS = UINT64;
 
 /**
- * @brief 64位虚拟内存地址
+ * @brief 64位虚拟内存地址。
  */
 using EFI_VIRTUAL_ADDRESS = UINT64;
 
 /**
- * @brief
- *  EFI Time Abstraction:
- *   Year:       1900 - 9999
- *   Month:      1 - 12
- *   Day:        1 - 31
- *   Hour:       0 - 23
- *   Minute:     0 - 59
- *   Second:     0 - 59
- *   Nanosecond: 0 - 999,999,999
- *   TimeZone:   -1440 to 1440 or 2047
+ * @brief EFI时间抽象：\n
+ *        年：      1900 - 9999\n
+ *        月：      1 - 12\n
+ *        日：      1 - 31\n
+ *        时：      0 - 23\n
+ *        分：      0 - 59\n
+ *        秒：      0 - 59\n
+ *        纳秒：    0 - 999,999,999\n
+ *        时区：    -1440到1440或2047
  */
 struct EFI_TIME
 {
@@ -83,7 +82,7 @@ struct EFI_TIME
 
 
 /**
- * @brief EFI_STATUS的枚举.
+ * @brief EFI_STATUS的枚举。
  */
 CONSTEXPR EFI_STATUS EFI_SUCCESS              = RETURN_SUCCESS;
 CONSTEXPR EFI_STATUS EFI_LOAD_ERROR           = RETURN_LOAD_ERROR;

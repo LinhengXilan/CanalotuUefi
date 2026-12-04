@@ -5,7 +5,12 @@ CanalotuUefi是基于edk2的无需edk2构建系统的UEFI库，使用C++重写�
 
 更新进度取决于我的需求。  
 
----
+## 版本
+0.0.0.1
+
+### 要求
+MSVC > 14.50
+C++23
 
 ## 使用方法
 
@@ -77,7 +82,7 @@ VOID EFIAPI ProcessLibraryDestructorList(IN EFI_HANDLE ImageHandle, IN EFI_SYSTE
 2.3.6 Windows元数据  
 （1）生成Windows元数据 = 否 (/WINMD:NO)  
 2.3.7 高级  
-（1）入口点 = UefiMain  
+（1）入口点 = _ModuleEntryPoint  
 （2）基址 = 0  
 （3）随机基址 = 否 (/DYNAMICBASE:NO)  
 （4）固定基址 = 否 (/FIXED:NO)  

@@ -1,17 +1,17 @@
 /**
- * @file Uefi/UefiSpec.h
+ * @file Include/Uefi/UefiSpec.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  *
- * @brief 支撑UEFI的包含文件。
- *        此包含文件必须包含UEFI 2.7规格中定义的内容。
+ * @brief 支撑UEFI的包含文件。\n
+ *        此包含文件必须包含UEFI 2.7规范中定义的内容。\n
  *        如果UEFI 2.7规范中定义了某个代码构造，则必须通过此包含文件将其包含在内。
  *  
  * @copyright Copyright (c) 2006 - 2021, Intel Corporation. All rights reserved.<BR>
  *            Portions Copyright (c) 2020, Hewlett Packard Enterprise Development LP. All rights reserved.<BR>
  *            Copyright (c) 2022, Loongson Technology Corporation Limited. All rights reserved.<BR>
- * 	          Copyright (c) 2026 LinhengXilan.
+ *            Copyright (c) 2026 LinhengXilan.
  *            SPDX-License-Identifier: BSD-2-Clause-Patent
  */
 
@@ -30,13 +30,13 @@
  */
 struct EFI_TIME_CAPABILITIES
 {
-	UINT32 Resolution; ///< 提供实时时钟设备的报告分辨率，单位为每秒计数。 
-					   ///< 对于普通的PC - AT CMOS实时时钟（RTC）设备，该值应为1赫兹，即1，表示该设备仅以1秒的分辨率报告时间。
-	UINT32 Accuracy; ///< 实时时钟的计时精度误差率为百万分之1E-6。
-					 ///< 对于一个精度为百万分之五十的时钟，此字段的值应为50000000。
-	BOOLEAN SetToZero; ///< TRUE表示时间设置操作将设备时间清零至低于分辨率报告级别。\n
-					   ///< FALSE表示在设置时间时，设备分辨率级别以下的状态未被清除。\n
-					   ///< 普通PC - AT CMOS实时时钟（RTC）设备将此值设置为FALSE。
+	UINT32 Resolution; ///< 提供实时时钟设备的报告分辨率，单位为每秒计数。
+                      ///< 对于普通PC-AT CMOS实时时钟（RTC）设备，该值应为1 Hz（即1），表示该设备仅以1秒的分辨率报告时间。
+	UINT32 Accuracy; ///< 实时时钟的计时精度，单位为百万分之一（ppm）。
+                     ///< 对于精度为50 ppm的时钟，此字段的值应为50000000。
+	BOOLEAN SetToZero; ///< TRUE表示时间设置操作会将设备时间清零到分辨率报告级别以下。\n
+                       ///< FALSE表示在设置时间时，设备分辨率级别以下的状态未被清除。\n
+                       ///< 普通PC-AT CMOS实时时钟（RTC）设备将此值设置为FALSE。
 };
 
 struct EFI_MEMORY_DESCRIPTOR
@@ -44,11 +44,11 @@ struct EFI_MEMORY_DESCRIPTOR
 	UINT32 Type; ///< 内存区域的类型。
 				 ///< EFI_MEMORY_TYPE类型在AllocatePages()函数说明中定义。
 	EFI_PHYSICAL_ADDRESS PhysicalStart; ///< 内存区域中第一个字节的物理地址。\n
-										///< PhysicalStart必须对齐到4KB边界，且不得高于 0xFFFFFFFFFFFFF000。\n
+										///< PhysicalStart必须对齐到4KB边界，且不得高于0xFFFFFFFFFFFFF000。\n
 										///< EFI_PHYSICAL_ADDRESS类型在AllocatePages()函数说明中定义。
 	EFI_VIRTUAL_ADDRESS VirtualStart; ///< 内存区域中第一个字节的虚拟地址。\n
 									  ///< VirtualStart必须在4KiB边界上对齐，并且不得高于0xFFFFFFFFFFFFF000。
-	UINT64 NumberOfPages; ///< 页数内存区域中4 KiB页的数量。\n
+	UINT64 NumberOfPages; ///< 内存区域中4 KiB页的数量。\n
 						  ///< NumberOfPages不得为0，也不得为任何表示起始地址（物理或虚拟）高于0xFFFFFFFFFFFFF000的内存页的值。
 	UINT64 Attribute; ///< 内存区域的属性，描述该内存区域的能力位掩码，而不一定是该内存区域当前的设置。
 };
@@ -57,7 +57,7 @@ struct EFI_CAPSULE_HEADER
 {
 	EFI_GUID CapsuleGuid; ///< 定义胶囊内容的GUID。
 	UINT32 HeaderSize; ///< 胶囊头的尺寸。\n
-					   ///< 这可能大于EFI_CAPSULE_HEADER的大小，因为CapsuleGuid可能意味着扩展的标头条目
+					   ///< 这可能大于EFI_CAPSULE_HEADER的大小，因为CapsuleGuid可能表示存在扩展的标头条目。
 	UINT32 Flags; ///< 描述胶囊属性的位图列表。\n
 				  ///< 0x0000 - 0xFFFF的标志值由CapsuleGuid定义。\n
 				  ///< 0x10000 - 0xFFFFFFFF的标志值由本规范定义。
@@ -67,38 +67,38 @@ struct EFI_CAPSULE_HEADER
 /**
  * @brief 返回当前时间和日期信息，以及硬件平台的时间保持功能。
  *
- * @param [out] Time 一个指向存储位置的指针，用于接收当前时间的快照。
+ * @param [out]           Time         一个指向存储位置的指针，用于接收当前时间的快照。
  * @param [out, optional] Capabilities 一个可选指针，指向用于接收实时时钟设备功能的缓冲区。
  *
  * @retval EFI_SUCCESS           操作已成功完成。
  * @retval EFI_INVALID_PARAMETER Time为NULL。
  * @retval EFI_DEVICE_ERROR      由于硬件错误，无法检索时间。
  * @retval EFI_UNSUPPORTED       此调用在发起时不受本平台支持。\n
- *								 该平台应通过EFI_RT_PROPERTIES_TABLE配置表，将此运行时服务描述为在运行时不受支持。
+ *                               该平台应通过EFI_RT_PROPERTIES_TABLE配置表，将此运行时服务描述为在运行时不受支持。
  */
 using EFI_GET_TIME = EFI_STATUS(EFIAPI*)(OUT EFI_TIME* Time, OUT EFI_TIME_CAPABILITIES* Capabilities OPTIONAL);
 
 /**
  * @brief 设置当前的本地时间和日期信息。
  *
- * @param [in] Time              指向当前时间的指针。
+ * @param [in] Time 指向当前时间的指针。
  * 
  * @retval EFI_SUCCESS           操作已成功完成。
  * @retval EFI_INVALID_PARAMETER 时间字段超出范围。
  * @retval EFI_DEVICE_ERROR      由于硬件错误，无法设置时间。
  * @retval EFI_UNSUPPORTED       此调用在发起时不受本平台支持。\n
- *								 该平台应通过EFI_RT_PROPERTIES_TABLE配置表将此运行时服务描述为在运行时不受支持。
+ *                               该平台应通过EFI_RT_PROPERTIES_TABLE配置表将此运行时服务描述为在运行时不受支持。
  */
 using EFI_SET_TIME = EFI_STATUS(EFIAPI*)(IN EFI_TIME* Time);
 
 /**
  * @brief 返回当前的唤醒闹钟设置。
  *
- * @param [out] Enabled          指示当前报警是启用还是禁用。
- * @param [out] Pending          指示报警信号是否待处理且需要确认。
+ * @param [out] Enabled          指示当前闹钟是启用还是禁用。
+ * @param [out] Pending          指示闹钟信号是否待处理且需要确认。
  * @param [out] Time             当前的闹钟设置。
  *
- * @retval EFI_SUCCESS           闹钟设置已恢复。
+ * @retval EFI_SUCCESS           已返回唤醒时间。
  * @retval EFI_INVALID_PARAMETER Enabled为NULL。
  * @retval EFI_INVALID_PARAMETER Pending为NULL。
  * @retval EFI_INVALID_PARAMETER Time为NULL。
@@ -112,9 +112,9 @@ using EFI_GET_WAKEUP_TIME = EFI_STATUS(EFIAPI*)(OUT BOOLEAN* Enabled, OUT BOOLEA
 /**
  * @brief 设置系统唤醒闹钟时间。
  *
- * @param [in] Enable 启用或禁用唤醒闹钟。
- * @param [in, optional] Time 如果启用为真，则设置唤醒闹钟的时间。\n
- *                            如果Enable为FALSE，则此参数为可选参数，且可以为NULL。
+ * @param [in]           Enable 启用或禁用唤醒闹钟。
+ * @param [in, optional] Time   如果Enable为TRUE，则设置唤醒闹钟的时间。\n
+ *                              如果Enable为FALSE，则此参数为可选参数，且可以为NULL。
  *
  * @retval EFI_SUCCESS           如果Enable为TRUE，则表示唤醒闹钟已启用。\n
  *                               如果Enable为FALSE，则表示唤醒闹钟已禁用。
@@ -136,15 +136,15 @@ using EFI_SET_WAKEUP_TIME = EFI_STATUS(EFIAPI*)(IN BOOLEAN Enable, IN EFI_TIME* 
  * @retval EFI_SUCCESS           虚拟地址映射已应用。
  * @retval EFI_UNSUPPORTED       EFI固件未处于运行状态，或者EFI固件已处于虚拟地址映射模式。
  * @retval EFI_INVALID_PARAMETER DescriptorSize或DescriptorVersion无效。
- * @retval EFI_NO_MAPPING        在需要映射的内存映射中，未为某个范围提供虚拟地址。
- * @retval EFI_NOT_FOUND         为内存映射中未找到的地址提供了一个虚拟地址。
+ * @retval EFI_NO_MAPPING        未为需要映射的内存映射中的某个范围提供虚拟地址。
+ * @retval EFI_NOT_FOUND         为内存映射中不存在的地址提供了虚拟地址。
  * @retval EFI_UNSUPPORTED       此调用在发起时不受本平台支持。\n
  *                               该平台应通过EFI_RT_PROPERTIES_TABLE配置表，将此运行时服务描述为在运行时不受支持。
  */
 using EFI_SET_VIRTUAL_ADDRESS_MAP = EFI_STATUS(EFIAPI*)(IN UINTN MemoryMapSize, IN UINTN DescriptorSize, IN UINT32 DescriptorVersion, IN EFI_MEMORY_DESCRIPTOR* VirtualMap);
 
 /**
- * @brief ConvertPointer 的 DebugDisposition 类型。
+ * @brief ConvertPointer的DebugDisposition类型。
  */
 CONSTEXPR UINT32 EFI_OPTIONAL_PTR = 0x00000001;
 
@@ -155,7 +155,7 @@ CONSTEXPR UINT32 EFI_OPTIONAL_PTR = 0x00000001;
  * @param [in, out] Address          指向指针的指针，该指针将被固定为应用新虚拟地址映射所需的值。
  *
  * @retval EFI_SUCCESS           地址指向的指针已被修改。
- * @retval EFI_NOT_FOUND         未发现地址指向的指针是当前内存映射的一部分。\n
+ * @retval EFI_NOT_FOUND         Address指向的指针不属于当前内存映射。\n
  *                               这通常是致命的。
  * @retval EFI_INVALID_PARAMETER Address为NULL。
  * @retval EFI_INVALID_PARAMETER *Address为NULL，DebugDisposition未设置EFI_OPTIONAL_PTR位。
@@ -167,21 +167,21 @@ using EFI_CONVERT_POINTER = EFI_STATUS(EFIAPI*)(IN UINTN DebugDisposition, IN OU
 /**
  * @brief 返回变量的值。
  *
- * @param [in]            VariableName 以Null结尾的字符串，是供应商变量的名称。
+ * @param [in]            VariableName 以NULL结尾的字符串，是供应商变量的名称。
  * @param [in]            VendorGuid   供应商的唯一标识符。
  * @param [out, optional] Attributes   如果不是NULL，则指向内存位置的指针，用于返回变量的属性位掩码。
  * @param [in, out]       DataSize     在输入时，返回数据缓冲区的大小（以字节为单位）。\n
- *                                     输出时，data中返回的数据大小。
+ *                                     输出时，Data中返回的数据大小。
  * @param [out, optional] Data         返回变量内容的缓冲区。\n
- *                                     可以为NULL，DataSize为零，以确定所需的缓冲区大小。
+ *                                     可以为NULL，且DataSize为零，以确定所需的缓冲区大小。
  *
  * @retval EFI_SUCCESS            功能已成功完成。
  * @retval EFI_NOT_FOUND          找不到变量。
  * @retval EFI_BUFFER_TOO_SMALL   DataSize对于结果来说太小。
  * @retval EFI_INVALID_PARAMETER  VariableName为NULL。
- * @retval EFI_INVALID_PARAMETER  VendorGuid为NULL.
- * @retval EFI_INVALID_PARAMETER  DataSize为NULL.
- * @retval EFI_INVALID_PARAMETER  DataSize不小，但是Data为NULL。
+ * @retval EFI_INVALID_PARAMETER  VendorGuid为NULL。
+ * @retval EFI_INVALID_PARAMETER  DataSize为NULL。
+ * @retval EFI_INVALID_PARAMETER  DataSize并非太小，但Data为NULL。
  * @retval EFI_DEVICE_ERROR       由于硬件错误，无法检索变量。
  * @retval EFI_SECURITY_VIOLATION 由于身份验证失败，无法检索变量。
  * @retval EFI_UNSUPPORTED        调用ExitBootServices()后，如果不支持变量存储，则可能会返回此返回代码。\n
@@ -192,20 +192,20 @@ using EFI_GET_VARIABLE = EFI_STATUS(EFIAPI*)(IN CHAR16* VariableName, IN EFI_GUI
 /**
  * @brief 枚举当前变量名。
  *
- * @param[in, out]  VariableNameSize VariableName缓冲区的大小。\n
- *                                   大小必须足够大，以容纳VariableName缓冲区中提供的输入字符串。
- * @param[in, out]  VariableName     在输入时，提供GetNextVariableName()返回的最后一个VariableName。\n
- *                                   在输出时，返回当前变量的以Null结尾的字符串。
- * @param[in, out]  VendorGuid       在输入时，提供GetNextVariableName()返回的最后一个VendorGuid。\n
- *                                   在输出时，返回当前变量的VendorGuid。
+ * @param [in, out] VariableNameSize VariableName缓冲区的大小。\n
+ *                                  大小必须足够大，以容纳VariableName缓冲区中提供的输入字符串。
+ * @param [in, out] VariableName     在输入时，提供GetNextVariableName()返回的最后一个VariableName。\n
+ *                                  在输出时，返回当前变量的以NULL结尾的字符串。
+ * @param [in, out] VendorGuid       在输入时，提供GetNextVariableName()返回的最后一个VendorGuid。\n
+ *                                  在输出时，返回当前变量的VendorGuid。
  *
  * @retval EFI_SUCCESS           函数已成功完成。
  * @retval EFI_NOT_FOUND         找不到下一个变量。
  * @retval EFI_BUFFER_TOO_SMALL  VariableNameSize对于结果来说太小。\n
-*								 VariableNameSize已更新为完成请求所需的大小。
- * @retval EFI_INVALID_PARAMETER VariableNameSize为NULL.
- * @retval EFI_INVALID_PARAMETER VariableName为NULL.
- * @retval EFI_INVALID_PARAMETER VendorGuid为NULL.
+ *                               VariableNameSize已更新为完成请求所需的大小。
+ * @retval EFI_INVALID_PARAMETER VariableNameSize为NULL。
+ * @retval EFI_INVALID_PARAMETER VariableName为NULL。
+ * @retval EFI_INVALID_PARAMETER VendorGuid为NULL。
  * @retval EFI_INVALID_PARAMETER VariableName和VendorGuid的输入值不是现有变量的名称和GUID。
  * @retval EFI_INVALID_PARAMETER 在输入VariableName缓冲区的第一个VariableNameSize字节中找不到空终止符。
  * @retval EFI_DEVICE_ERROR      由于硬件错误，无法检索变量。
@@ -218,25 +218,25 @@ using EFI_GET_NEXT_VARIABLE_NAME = EFI_STATUS(EFIAPI*)(IN OUT UINTN* VariableNam
 /**
  * @brief 设置变量的值。
  *
- * @param [in] VariableName 以Null结尾的字符串，是供应商变量的名称。\n
+ * @param [in] VariableName 以NULL结尾的字符串，是供应商变量的名称。\n
  *                          每个供应商GUID的每个变量名称都是唯一的。VariableName必须包含1个或多个字符。\n
  *                          如果VariableName为空字符串，则返回EFI_INVALID_PARAMETER。
  * @param [in] VendorGuid   供应商的唯一标识符。
  * @param [in] Attributes   为变量设置的属性位掩码。
  * @param [in] DataSize     数据缓冲区的大小（以字节为单位）。\n
  *                          除非设置了EFI_VARIABLE_APPEND_WRITE或EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS属性，否则大小为零会导致变量被删除。\n
- *                          当设置EFI_VARIABLE_APPEND_WRITE属性时，DataSize为零的SetVariable（）调用不会导致变量值的任何变化（与变量关联的时间戳可能会被更新，但即使没有提供新的数据值，请参阅下面EFI_VARIANBLE_AUTHENTICATION_2描述符的描述。\n
- *                          在这种情况下，DataSize不会为零，因为EFI_VARIABLE_AUTHENTICATION_2描述符将被填充）。
+ *                          当设置了EFI_VARIABLE_APPEND_WRITE属性时，DataSize为零的SetVariable()调用不会更改变量值（即使未提供新的数据值，与变量关联的时间戳也可能会被更新，请参阅下文对EFI_VARIABLE_AUTHENTICATION_2描述符的说明。\n
+ *                          在这种情况下，由于将填充EFI_VARIABLE_AUTHENTICATION_2描述符，DataSize不会为零）。
  * @param [in] Data         变量的内容。
  *
- * @retval EFI_SUCCESS            固件已成功存储属性定义的变量及其数据。
+ * @retval EFI_SUCCESS            固件已按Attributes的定义成功存储变量及其数据。
  * @retval EFI_INVALID_PARAMETER  提供的属性位、名称和GUID的组合无效，或者DataSize超过了允许的最大值。
  * @retval EFI_INVALID_PARAMETER  VariableName是一个空字符串。
  * @retval EFI_OUT_OF_RESOURCES   没有足够的存储空间来保存变量及其数据。
  * @retval EFI_DEVICE_ERROR       由于硬件错误，无法检索变量。
- * @retval EFI_WRITE_PROTECTED    有问题的变量是只读的。
- * @retval EFI_WRITE_PROTECTED    无法删除有问题的变量。
- * @retval EFI_SECURITY_VIOLATION 由于设置了EFI_variable_TIME_BASED_AUTHENTICATED_WRITE_ACCESS，无法写入变量，但AuthInfo未通过固件执行的验证检查。
+ * @retval EFI_WRITE_PROTECTED    该变量为只读。
+ * @retval EFI_WRITE_PROTECTED    无法删除该变量。
+ * @retval EFI_SECURITY_VIOLATION 由于设置了EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS，无法写入变量，但AuthInfo未通过固件执行的验证检查。
  * @retval EFI_NOT_FOUND          找不到试图更新或删除的变量。
  * @retval EFI_UNSUPPORTED        此调用在发起时不受本平台支持。\n
  *                                平台应通过EFI_RT_PROPERTIES_TABLE配置表将此运行时服务描述为在运行时不受支持。
@@ -246,12 +246,12 @@ using EFI_SET_VARIABLE = EFI_STATUS(EFIAPI*)(IN CHAR16* VariableName, IN EFI_GUI
 
 
 /**
- * @brief 返回平台单调计数器的下一个高位32位。
+ * @brief 返回平台单调计数器的下一个高32位。
  *
- * @param [out] HighCount        指向返回值的指针。
+ * @param [out] HighCount 指向返回值的指针。
  *
- * @retval EFI_SUCCESS           下一个高单调计数被返回。
- * @retval EFI_INVALID_PARAMETER HighCount为NULL.
+ * @retval EFI_SUCCESS           已返回下一个高单调计数。
+ * @retval EFI_INVALID_PARAMETER HighCount为NULL。
  * @retval EFI_DEVICE_ERROR      设备运行不正常。
  * @retval EFI_UNSUPPORTED       此调用在发起时不受本平台支持。\n
  *                               平台应通过EFI_RT_PROPERTIES_TABLE配置表将此运行时服务描述为在运行时不受支持。
@@ -264,9 +264,9 @@ using EFI_GET_NEXT_HIGH_MONO_COUNT = EFI_STATUS(EFIAPI*)(OUT UINT32* HighCount);
  * @param [in] ResetType   要执行的重置类型。
  * @param [in] ResetStatus 重置的状态代码。
  * @param [in] DataSize    ResetData的大小（以字节为单位）。
- * @param [in] ResetData   对于EfiResetCold、EfiResetWarm或fiResetShutdown的ResetType，数据缓冲区以一个以Null结尾的字符串开头，后面可以选择附加的二进制数据。\n
+ * @param [in] ResetData   对于EfiResetCold、EfiResetWarm或EfiResetShutdown的ResetType，数据缓冲区以NULL结尾的字符串开头，后面可选地跟有附加的二进制数据。\n
  *                         该字符串是调用者可以用来进一步指示系统重置原因的描述。\n
- *                         对于EfiResetPlatformSpecific的ResetType，数据缓冲区也以一个以Null结尾的字符串开头，后跟一个描述要执行的特定重置类型的EFI_GUID。
+ *                         对于EfiResetPlatformSpecific的ResetType，数据缓冲区也以NULL结尾的字符串开头，后跟一个描述要执行的特定重置类型的EFI_GUID。
  */
 using EFI_RESET_SYSTEM = EFI_STATUS(EFIAPI*)(IN EFI_RESET_TYPE ResetType, IN EFI_STATUS ResetStatus, IN UINTN DataSize, IN VOID* ResetData OPTIONAL);
 
@@ -277,21 +277,21 @@ using EFI_RESET_SYSTEM = EFI_STATUS(EFIAPI*)(IN EFI_RESET_TYPE ResetType, IN EFI
 
 /**
  * @brief 通过虚拟和物理映射将胶囊传递给固件。\n
- *        根据预期的消耗，固件可以立即处理胶囊。\n
- *        如果有效载荷应在系统重置后持续存在，则必须将EFI_QueryCapsule Capabilities返回的重置值传递给ResetSystem()，并将使胶囊作为重置过程的一部分由固件处理。
+ *        根据预期的使用方式，固件可以立即处理胶囊。\n
+ *        如果有效载荷应在系统重置后继续存在，则必须将EFI_QUERY_CAPSULE_CAPABILITIES返回的重置值传递给ResetSystem()，并由固件在重置过程中处理胶囊。
  *
- * @param [in] CapsuleHeaderArray 指向一组虚拟指针的虚拟指针，这些虚拟指针指向被传递到更新胶囊中的胶囊。
+ * @param [in] CapsuleHeaderArray 指向一组虚拟指针的虚拟指针，这些虚拟指针指向要传入更新胶囊的胶囊。
  * @param [in] CapsuleCount       CapsuleHeaderArray中指向EFI_CAPSULE_HEADER的指针数。
- * @param [in] ScatterGatherList  指向一组EFI_CAPSULE_BLOCK_DESCRIPTOR的物理指针，该指针描述了一组胶囊在物理内存中的位置。
+ * @param [in] ScatterGatherList  指向一组EFI_CAPSULE_BLOCK_DESCRIPTOR的物理指针，用于描述一组胶囊在物理内存中的位置。
  *
- * @retval EFI_SUCCESS           有效胶囊已通过。\n
+ * @retval EFI_SUCCESS           有效胶囊已传入。\n
  *                               如果未设置CAPSULE_FLAGS_PERSIST_ACROSS_RESET，则固件已成功处理胶囊。
- * @retval EFI_INVALID_PARAMETER CapsuleSize为NULL，或者在capsule标头中设置了一组不兼容的标志。
+ * @retval EFI_INVALID_PARAMETER CapsuleSize为NULL，或者在胶囊头中设置了一组不兼容的标志。
  * @retval EFI_INVALID_PARAMETER CapsuleCount为0。
  * @retval EFI_DEVICE_ERROR      胶囊更新已启动，但由于设备错误而失败。
- * @retval EFI_UNSUPPORTED       此平台不支持胶囊类型。
- * @retval EFI_OUT_OF_RESOURCES  调用过ExitBootServices()后，此错误表示capsule与此平台兼容，但无法在运行时提交或处理。\n
-                                 调用者可以在ExitBootServices()之前重新提交capsule。
+ * @retval EFI_UNSUPPORTED       此平台不支持该胶囊类型。
+ * @retval EFI_OUT_OF_RESOURCES  调用过ExitBootServices()后，此错误表示胶囊与此平台兼容，但无法在运行时提交或处理。\n
+ *                               调用者可以在ExitBootServices()之前重新提交胶囊。
  * @retval EFI_OUT_OF_RESOURCES  如果没有调用过ExitBootServices()，则此错误表示胶囊与此平台兼容，但没有足够的资源进行处理。
  * @retval EFI_UNSUPPORTED       此调用在发起时不受本平台支持。\n
  *                               平台应通过EFI_RT_PROPERTIES_TABLE配置表将此运行时服务描述为在运行时不受支持。
@@ -300,19 +300,19 @@ using EFI_RESET_SYSTEM = EFI_STATUS(EFIAPI*)(IN EFI_RESET_TYPE ResetType, IN EFI
 using EFI_UPDATE_CAPSULE = EFI_STATUS(EFIAPI*)(IN EFI_CAPSULE_HEADER** CapsuleHeaderArray, IN UINTN CapsuleCount, IN EFI_PHYSICAL_ADDRESS ScatterGatherList OPTIONAL);
 
 /**
- * @brief 返回是否可以通过UpdateCapsule()支持capsule。
+ * @brief 返回是否可以通过UpdateCapsule()支持胶囊。
  *
- * @param [in]  CapsuleHeaderArray  指向一组虚拟指针的虚拟指针，这些虚拟指针指向被传递到更新胶囊中的胶囊。
+ * @param [in]  CapsuleHeaderArray  指向一组虚拟指针的虚拟指针，这些虚拟指针指向要传入更新胶囊的胶囊。
  * @param [in]  CapsuleCount        CapsuleHeaderArray中指向EFI_CAPSULE_HEADER的指针数。
- * @param [out] MaximumCapsuleSize  在输出时，UpdateCapsule()可以通过CapsuleHeaderArray和ScatterGatherList支持的最大大小作为UpdateCapsule()的参数。
- * @param[out]  ResetType           返回胶囊更新所需的重置类型。
+ * @param [out] MaximumCapsuleSize  在输出时，通过CapsuleHeaderArray和ScatterGatherList调用UpdateCapsule()所能支持的最大大小。
+ * @param [out] ResetType           返回胶囊更新所需的重置类型。
  *
  * @retval EFI_SUCCESS           返回有效答案。
- * @retval EFI_UNSUPPORTED       此平台不支持胶囊类型，MaximumCapsuleSize和ResetType未定义。
+ * @retval EFI_UNSUPPORTED       此平台不支持该胶囊类型，MaximumCapsuleSize和ResetType未定义。
  * @retval EFI_INVALID_PARAMETER MaximumCapsuleSize为NULL。
- * @retval EFI_OUT_OF_RESOURCES  调用过ExitBootServices()后，此错误表示capsule与此平台兼容，但无法在运行时提交或处理。\n
- *								 调用者可以在ExitBootServices()之前重新提交capsule。
- * @retval EFI_OUT_OF_RESOURCES  如果以前没有调用ExitBootServices()，则此错误表示capsule与此平台兼容，但没有足够的资源进行处理。
+ * @retval EFI_OUT_OF_RESOURCES  调用过ExitBootServices()后，此错误表示胶囊与此平台兼容，但无法在运行时提交或处理。\n
+ *                               调用者可以在ExitBootServices()之前重新提交胶囊。
+ * @retval EFI_OUT_OF_RESOURCES  如果以前没有调用ExitBootServices()，则此错误表示胶囊与此平台兼容，但没有足够的资源进行处理。
  * @retval EFI_UNSUPPORTED       此调用在发起时不受本平台支持。\n
  *                               平台应通过EFI_RT_PROPERTIES_TABLE配置表将此运行时服务描述为在运行时不受支持。
  */
@@ -323,7 +323,7 @@ using EFI_QUERY_CAPSULE_CAPABILITIES = EFI_STATUS(EFIAPI*)(IN EFI_CAPSULE_HEADER
  *
  * @param [in]  Attributes                   属性位掩码，用于指定返回信息的变量类型。
  * @param [out] MaximumVariableStorageSize   输出时，与指定属性关联的EFI变量可用的最大存储空间大小。
- * @param [out] RemainingVariableStorageSize 返回与指定属性关联的EFI变量可用的存储空间的剩余大小。
+ * @param [out] RemainingVariableStorageSize 返回与指定属性关联的EFI变量可用的剩余存储空间大小。
  * @param [out] MaximumVariableSize          返回与指定属性关联的单个EFI变量的最大大小。
  *
  * @retval EFI_SUCCESS           返回有效答案。
@@ -359,7 +359,7 @@ struct EFI_RUNTIME_SERVICES
 /**
  * @struct EFI_OPEN_PROTOCOL_INFORMATION_ENTRY
  *
- * @brief EFI开放协议信息项
+ * @brief EFI开放协议信息项。
  */
 struct EFI_OPEN_PROTOCOL_INFORMATION_ENTRY
 {
@@ -377,7 +377,7 @@ struct EFI_OPEN_PROTOCOL_INFORMATION_ENTRY
 enum EFI_ALLOCATE_TYPE
 {
 	AllocateAnyPages, ///< 分配满足请求的任何可用页面范围。
-	AllocateMaxAddress, ///< 分配最上面地址小于或等于指定最大地址的任何可用页面范围。
+	AllocateMaxAddress, ///< 分配地址低于或等于指定最大地址的任何可用页面范围。
 	AllocateAddress, ///< 在指定地址分配页面。
 	MaxAllocateType ///< 可用于边界检查的最大枚举值。
 };
@@ -387,7 +387,7 @@ enum EFI_ALLOCATE_TYPE
  *
  * @param [in] NewTpl 新的任务优先级。
  *
- * @return 上一个任务优先级
+ * @return 上一个任务优先级。
  */
 using EFI_RAISE_TPL = EFI_TPL(EFIAPI*)(IN EFI_TPL NewTpl);
 
@@ -403,16 +403,16 @@ using EFI_RESTORE_TPL = VOID(EFIAPI*)(IN EFI_TPL OldTpl);
  *
  * @param [in]      Type        要执行的分配类型。
  * @param [in]      MemoryType  要分配的内存类型。\n
- *								范围为0x70000000..0x7FFFFFFF的MemoryType值保留供OEM使用。\n
+ *                              范围为0x70000000..0x7FFFFFFF的MemoryType值保留供OEM使用。\n
  *                              0x80000000..0xFFFFFFFF范围内的MemoryType值保留供操作系统供应商提供的UEFI OS加载器使用。
  * @param [in]      Pages       要分配的连续4KB页面的数量。
  * @param [in, out] Memory      指向物理地址的指针。在输入时，地址的使用方式取决于Type的值。
  *
  * @retval EFI_SUCCESS           请求的页面已分配。
- * @retval EFI_INVALID_PARAMETER 1）类型不是AllocateAnyPages或AllocateMaxAddress或AllocateAddress。\n
- *								 2）MemoryType在EfiMaxMemoryType..0x6FFFFFFF范围内。\n
- *								 3）Memory为NULL。\n
- *								 4）MemoryType为EfiPersistentMemory。
+ * @retval EFI_INVALID_PARAMETER 1) Type不是AllocateAnyPages、AllocateMaxAddress或AllocateAddress。\n
+ *                               2) MemoryType在EfiMaxMemoryType..0x6FFFFFFF范围内。\n
+ *                               3) Memory为NULL。\n
+ *                               4) MemoryType为EfiPersistentMemory。
  * @retval EFI_OUT_OF_RESOURCES  无法分配页面。
  * @retval EFI_NOT_FOUND         找不到请求的页面。
  */
@@ -425,7 +425,7 @@ using EFI_ALLOCATE_PAGES = EFI_STATUS(EFIAPI*)(IN EFI_ALLOCATE_TYPE Type, IN EFI
  * @param [in] Pages  要释放的连续4KB页面的数量。
  *
  * @retval EFI_SUCCESS           请求的页面已被释放。
- * @retval EFI_INVALID_PARAMETER 内存页面没有对齐地址或页面无效。
+ * @retval EFI_INVALID_PARAMETER Memory不是页对齐的地址，或者Pages无效。
  * @retval EFI_NOT_FOUND         请求的内存页未使用AllocatePages()分配。
  */
 using EFI_FREE_PAGES = EFI_STATUS(EFIAPI*)(IN EFI_PHYSICAL_ADDRESS Memory, IN UINTN Pages);
@@ -433,19 +433,19 @@ using EFI_FREE_PAGES = EFI_STATUS(EFIAPI*)(IN EFI_PHYSICAL_ADDRESS Memory, IN UI
 /**
  * @brief 返回当前的内存映射。
  *
- * @param [in, out] MemoryMapSize 一个指向MemoryMap缓冲区大小（以字节为单位）的指针。\n
- *                                在输入时，这是调用者分配的缓冲区的大小。\n
- *                                在输出时，如果缓冲区足够大，则是固件返回的缓冲区的大小，或者如果缓冲区太小，则是包含映射所需的缓冲区大小。
- * @param [out] MemoryMap          指向固件放置当前内存映射的缓冲区的指针。
- * @param [out] MapKey             指向固件返回当前内存映射密钥的位置的指针。
- * @param [out] DescriptorSize     指向固件返回单个EFI_MEMORY_DESCRIPTOR的大小（以字节为单位）的位置的指针。
- * @param [out] DescriptorVersion  指向固件返回与EFI_MEMORY_DESCRIPTOR关联的版本号的位置的指针。
+ * @param [in, out] MemoryMapSize       一个指向MemoryMap缓冲区大小（以字节为单位）的指针。\n
+ *                                      在输入时，这是调用者分配的缓冲区的大小。\n
+ *                                      在输出时，如果缓冲区足够大，则是固件返回的缓冲区的大小，或者如果缓冲区太小，则是包含映射所需的缓冲区大小。
+ * @param [out]     MemoryMap           指向固件放置当前内存映射的缓冲区的指针。
+ * @param [out]     MapKey              指向固件返回当前内存映射密钥的位置的指针。
+ * @param [out]     DescriptorSize      指向固件返回单个EFI_MEMORY_DESCRIPTOR的大小（以字节为单位）的位置的指针。
+ * @param [out]     DescriptorVersion   指向固件返回与EFI_MEMORY_DESCRIPTOR关联的版本号的位置的指针。
  *
- * @retval EFI_SUCCESS           内存映射在内存映射缓冲区中返回。
+ * @retval EFI_SUCCESS           内存映射已返回在MemoryMap缓冲区中。
  * @retval EFI_BUFFER_TOO_SMALL  MemoryMap缓冲区太小。\n
  *                               保存内存映射所需的当前缓冲区大小在MemoryMapSize中返回。
- * @retval EFI_INVALID_PARAMETER 1) MemoryMapSize为NULL。
- *								 2) MemoryMap缓冲区不太小，并且MemoryMap为NULL。
+ * @retval EFI_INVALID_PARAMETER 1) MemoryMapSize为NULL。\n
+ *                               2) MemoryMap缓冲区不太小，并且MemoryMap为NULL。
  */
 using EFI_GET_MEMORY_MAP = EFI_STATUS(EFIAPI*)(IN OUT UINTN* MemoryMapSize, OUT EFI_MEMORY_DESCRIPTOR* MemoryMap, OUT UINTN* MapKey, OUT UINTN* DescriptorSize, OUT UINT32* DescriptorVersion);
 
@@ -453,7 +453,7 @@ using EFI_GET_MEMORY_MAP = EFI_STATUS(EFIAPI*)(IN OUT UINTN* MemoryMapSize, OUT 
  * @brief 分配池内存。
  *
  * @param [in]  PoolType 要分配的池类型。\n
- *                       0x70000000..0x7FFFFFFF范围内的MemoryType值保留供OEM使用。\n
+ *                       范围为0x70000000..0x7FFFFFFF的MemoryType值保留供OEM使用。\n
  *                       0x80000000..0xFFFFFFFF范围内的MemoryType值保留供操作系统供应商提供的UEFI OS加载器使用。
  * @param [in]  Size     要从池中分配的字节数。
  * @param [out] Buffer   如果调用成功，指向已分配缓冲区指针的指针；否则未定义。
@@ -478,8 +478,8 @@ using EFI_FREE_POOL = EFI_STATUS(EFIAPI*)(IN VOID* Buffer);
 
 //
 // 这些类型可以按需按位或组合使用——例如，
-// EVT_TIMER 可以与 EVT_NOTIFY_WAIT 或
-// EVT_NOTIFY_SIGNAL 进行或运算。
+// EVT_TIMER可以与EVT_NOTIFY_WAIT或
+// EVT_NOTIFY_SIGNAL进行或运算。
 //
 CONSTEXPR UINT32 EVT_TIMER         = 0x80000000;
 CONSTEXPR UINT32 EVT_RUNTIME       = 0x40000000;
@@ -528,7 +528,7 @@ enum EFI_TIMER_DELAY
  *
  * @param [in] Event       要在指定时间触发信号的定时器事件。
  * @param [in] Type        在TriggerTime中指定的时间类型。
- * @param [in] TriggerTime 定时器到期前的时间，以100ns为单位。\n
+ * @param [in] TriggerTime 定时器到期前的时间，以100 ns为单位。\n
  *                         TriggerTime为0是合法的。\n
  *                         如果Type为TimerRelative且TriggerTime为0，\n
  *                         则定时器事件将在下一个定时器节拍触发。\n
@@ -596,8 +596,7 @@ enum EFI_INTERFACE_TYPE
 /**
  * @brief 在设备句柄上安装一个协议接口。如果该句柄不存在，则创建它并将其加入系统中的\n
  *        句柄列表。InstallMultipleProtocolInterfaces()比InstallProtocolInterface()\n
- *        执行更多的错误检查，因此建议使用InstallMultipleProtocolInterfaces()来代替\n
- *        InstallProtocolInterface()。
+ *        执行更多的错误检查，因此建议使用InstallMultipleProtocolInterfaces()来代替InstallProtocolInterface()。
  *
  * @param [in, out] Handle        指向要在其上安装接口的EFI_HANDLE的指针。
  * @param [in]      Protocol      协议接口的数字标识。
@@ -768,12 +767,12 @@ using EFI_IMAGE_LOAD = EFI_STATUS(EFIAPI*)(IN BOOLEAN BootPolicy, IN EFI_HANDLE 
  *
  * @param [in]  ImageHandle  要启动的映像的句柄。
  * @param [out] ExitDataSize ExitData的大小（以字节为单位）的指针。
- * @param [out] ExitData     指向数据缓冲区指针的指针，该缓冲区包含以Null结尾的字符串，\n
+ * @param [out] ExitData     指向数据缓冲区指针的指针，该缓冲区包含以NULL结尾的字符串，\n
  *                           后面可选地跟有附加的二进制数据。
  *
  * @retval EFI_INVALID_PARAMETER  ImageHandle是无效的映像句柄，或者该映像已用StartImage初始化过。
  * @retval EFI_SECURITY_VIOLATION 当前平台策略规定不应启动该映像。
- * @return 映像返回的退出代码
+ * @return 映像返回的退出代码。
  */
 using EFI_IMAGE_START = EFI_STATUS(EFIAPI*)(IN EFI_HANDLE ImageHandle, OUT UINTN* ExitDataSize, OUT CHAR16** ExitData OPTIONAL);
 
@@ -783,7 +782,7 @@ using EFI_IMAGE_START = EFI_STATUS(EFIAPI*)(IN EFI_HANDLE ImageHandle, OUT UINTN
  * @param [in] ImageHandle  标识映像的句柄。此参数在入口点传递给映像。
  * @param [in] ExitStatus   映像的退出代码。
  * @param [in] ExitDataSize ExitData的大小（以字节为单位）。如果ExitStatus为EFI_SUCCESS，则忽略。
- * @param [in] ExitData     指向数据缓冲区的指针，该缓冲区包含以Null结尾的字符串，\n
+ * @param [in] ExitData     指向数据缓冲区的指针，该缓冲区包含以NULL结尾的字符串，\n
  *                          后面可选地跟有附加的二进制数据。该字符串是调用者可以用来进一步说明\n
  *                          映像退出原因的描述。仅当ExitStatus不是EFI_SUCCESS时，ExitData才有效。\n
  *                          ExitData缓冲区必须通过调用AllocatePool()分配。
@@ -841,7 +840,7 @@ using EFI_STALL = EFI_STATUS(EFIAPI*)(IN UINTN Microseconds);
  * @param [in] Timeout      要将看门狗定时器设置到的秒数。
  * @param [in] WatchdogCode 在看门狗超时事件时要记录的数字代码。
  * @param [in] DataSize     WatchdogData的大小（以字节为单位）。
- * @param [in] WatchdogData 包含以Null结尾的字符串的数据缓冲区，\n
+ * @param [in] WatchdogData 包含以NULL结尾的字符串的数据缓冲区，\n
  *                          后面可选地跟有附加的二进制数据。
  *
  * @retval EFI_SUCCESS           超时已设置。
@@ -861,12 +860,12 @@ using EFI_SET_WATCHDOG_TIMER = EFI_STATUS(EFIAPI*)(IN UINTN Timeout, IN UINT64 W
  * @param [in] Recursive           如果为TRUE，则递归调用ConnectController()，直到由ControllerHandle\n
  *                                 指定的控制器下方的整个控制器树都已创建。如果为FALSE，则控制器树只展开一层。
  *
- * @retval EFI_SUCCESS            1) 一个或多个驱动已连接到ControllerHandle。\n
- *                                2) 没有驱动连接到ControllerHandle，但RemainingDevicePath不为NULL，\n
+ * @retval EFI_SUCCESS            1)一个或多个驱动已连接到ControllerHandle。\n
+ *                                2)没有驱动连接到ControllerHandle，但RemainingDevicePath不为NULL，\n
  *                                且它是一个End Device Path Node。
  * @retval EFI_INVALID_PARAMETER  ControllerHandle为NULL。
- * @retval EFI_NOT_FOUND          1) 系统中不存在EFI_DRIVER_BINDING_PROTOCOL实例。\n
- *                                2) 没有驱动连接到ControllerHandle。
+ * @retval EFI_NOT_FOUND          1)系统中不存在EFI_DRIVER_BINDING_PROTOCOL实例。\n
+ *                                2)没有驱动连接到ControllerHandle。
  * @retval EFI_SECURITY_VIOLATION 用户没有权限在与ControllerHandle关联的\n
  *                                或由RemainingDevicePath指定的设备路径上启动UEFI设备驱动。
  */
@@ -883,8 +882,8 @@ using EFI_CONNECT_CONTROLLER = EFI_STATUS(EFIAPI*)(IN EFI_HANDLE ControllerHandl
  *                               如果ChildHandle为NULL，则在驱动从ControllerHandle断开之前，\n
  *                               ControllerHandle的所有子设备都会被销毁。
  *
- * @retval EFI_SUCCESS           1) 一个或多个驱动已从控制器断开。\n
- *                               2) 进入时没有驱动管理ControllerHandle。\n
+ * @retval EFI_SUCCESS           1)一个或多个驱动已从控制器断开。\n
+ *                               2)进入时没有驱动管理ControllerHandle。\n
  *                               3) DriverImageHandle不为NULL，且进入时DriverImageHandle没有管理ControllerHandle。
  * @retval EFI_INVALID_PARAMETER 1) ControllerHandle为NULL。\n
  *                               2) DriverImageHandle不为NULL，且不是有效的EFI_HANDLE。\n
@@ -938,7 +937,7 @@ using EFI_OPEN_PROTOCOL = EFI_STATUS(EFIAPI*)(IN EFI_HANDLE Handle, IN EFI_GUID*
  *                               3) ControllerHandle不为NULL，且ControllerHandle不是有效的EFI_HANDLE。\n
  *                               4) Protocol为NULL。
  * @retval EFI_NOT_FOUND         1) Handle不支持Protocol指定的协议。\n
- *                               2) 由Handle和Protocol指定的协议接口当前未被AgentHandle和ControllerHandle打开。
+ *                               2)由Handle和Protocol指定的协议接口当前未被AgentHandle和ControllerHandle打开。
  */
 using EFI_CLOSE_PROTOCOL = EFI_STATUS(EFIAPI*)(IN EFI_HANDLE Handle, IN EFI_GUID* Protocol, IN EFI_HANDLE AgentHandle, IN EFI_HANDLE ControllerHandle);
 
@@ -1081,8 +1080,33 @@ using EFI_SET_MEM = VOID(EFIAPI*)(IN VOID* Buffer, IN UINTN Size, IN UINT8 Value
 using EFI_CREATE_EVENT_EX = EFI_STATUS(EFIAPI*)(IN UINT32 Type, IN EFI_TPL NotifyTpl, IN EFI_EVENT_NOTIFY NotifyFunction OPTIONAL, IN CONST VOID* NotifyContext OPTIONAL, IN CONST EFI_GUID* EventGroup OPTIONAL, OUT EFI_EVENT* Event);
 
 /**
+ * @brief EFI系统表。
+ */
+CONSTEXPR UINT64 EFI_SYSTEM_TABLE_SIGNATURE = SIGNATURE_64('I', 'B', 'I', ' ', 'S', 'Y', 'S', 'T');
+CONSTEXPR UINT32 EFI_2_110_SYSTEM_TABLE_REVISION = (2 << 16) | 110;
+CONSTEXPR UINT32 EFI_2_100_SYSTEM_TABLE_REVISION = (2 << 16) | 100;
+CONSTEXPR UINT32 EFI_2_90_SYSTEM_TABLE_REVISION  = (2 << 16) | 90;
+CONSTEXPR UINT32 EFI_2_80_SYSTEM_TABLE_REVISION  = (2 << 16) | 80;
+CONSTEXPR UINT32 EFI_2_70_SYSTEM_TABLE_REVISION  = (2 << 16) | 70;
+CONSTEXPR UINT32 EFI_2_60_SYSTEM_TABLE_REVISION  = (2 << 16) | 60;
+CONSTEXPR UINT32 EFI_2_50_SYSTEM_TABLE_REVISION  = (2 << 16) | 50;
+CONSTEXPR UINT32 EFI_2_40_SYSTEM_TABLE_REVISION  = (2 << 16) | 40;
+CONSTEXPR UINT32 EFI_2_31_SYSTEM_TABLE_REVISION  = (2 << 16) | 31;
+CONSTEXPR UINT32 EFI_2_30_SYSTEM_TABLE_REVISION  = (2 << 16) | 30;
+CONSTEXPR UINT32 EFI_2_20_SYSTEM_TABLE_REVISION  = (2 << 16) | 20;
+CONSTEXPR UINT32 EFI_2_10_SYSTEM_TABLE_REVISION  = (2 << 16) | 10;
+CONSTEXPR UINT32 EFI_2_00_SYSTEM_TABLE_REVISION  = (2 << 16) | 00;
+CONSTEXPR UINT32 EFI_1_10_SYSTEM_TABLE_REVISION  = (1 << 16) | 10;
+CONSTEXPR UINT32 EFI_1_02_SYSTEM_TABLE_REVISION  = (1 << 16) | 02;
+CONSTEXPR UINT32 EFI_SYSTEM_TABLE_REVISION = EFI_2_70_SYSTEM_TABLE_REVISION;
+CONSTEXPR UINT32 EFI_SPECIFICATION_VERSION = EFI_SYSTEM_TABLE_REVISION;
+
+CONSTEXPR UINT64 EFI_RUNTIME_SERVICES_SIGNATURE = SIGNATURE_64('R', 'U', 'N', 'T', 'S', 'E', 'R', 'V');
+CONSTEXPR UINT32 EFI_RUNTIME_SERVICES_REVISION = EFI_SPECIFICATION_VERSION;
+
+/**
  * @struct EFI_BOOT_SERVICES
- * @brief EFI启动服务表
+ * @brief EFI启动服务表。
  */
 struct EFI_BOOT_SERVICES
 {
@@ -1166,7 +1190,7 @@ struct EFI_SYSTEM_TABLE
 	CHAR16* FirmwareVendor; ///< 一个以空字符结尾的字符串指针，用于标识为该平台生产系统固件的供应商。
 	UINT32 FirmwareRevision; ///< 一个固件供应商特定的值，用于标识平台系统固件的版本。
 	EFI_HANDLE ConsoleInHandle; ///< 活动控制台输入设备的句柄。此句柄必须支持EFI_SIMPLE_TEXT_INPUT_PROTOCOL和EFI_SIMPLE_TEXT_INPUT_EX_PROTOCOL。
-								///<  如果没有活动控制台，这些协议也必须存在。
+								///< 如果没有活动控制台，这些协议也必须存在。
 	EFI_SIMPLE_TEXT_INPUT_PROTOCOL* ConIn; ///< 指向与ConsoleInHandle相关联的EFI_SIMPLE_TEXT_INPUT_PROTOCOL接口的指针。
 	EFI_HANDLE ConsoleOutHandle; ///< 活动控制台输出设备的句柄。此句柄必须支持EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL。
 								 ///< 如果没有活动控制台，这些协议也必须存在。

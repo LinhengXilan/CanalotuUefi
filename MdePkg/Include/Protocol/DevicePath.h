@@ -1,12 +1,12 @@
 /**
- * @file Protocol/DevicePath.h
+ * @file Include/Protocol/DevicePath.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  *
- * @brief UEFI 2.0中定义的设备路径协议。
- *        从软件的角度来看，设备路径表示到设备的编程路径。
- *        路径必须从引导到引导都保持不变，因此它不能包含从引导到启动变化的PCI总线号等内容。
+ * @brief UEFI 2.0规范中定义的设备路径协议。\n
+ *        从软件的角度来看，设备路径表示通往设备的编程路径。\n
+ *        该路径在每次引导之间必须保持不变，因此不能包含PCI总线号这类每次引导都会变化的内容。
  * 
  * @copyright Copyright (c) 2006 - 2018, Intel Corporation. All rights reserved.<BR>
  *            Copyright (c) 2026 LinhengXilan.
@@ -21,27 +21,25 @@
 #pragma pack(1)
 
 /**
-  This protocol can be used on any device handle to obtain generic path/location
-  information concerning the physical device or logical device. If the handle does
-  not logically map to a physical device, the handle may not necessarily support
-  the device path protocol. The device path describes the location of the device
-  the handle is for. The size of the Device Path can be determined from the structures
-  that make up the Device Path.
-**/
+ * @brief 此协议可用于任何设备句柄，以获取关于物理设备或逻辑设备的通用路径/位置信息。\n
+ *        如果句柄在逻辑上不对应物理设备，则该句柄不一定支持设备路径协议。\n
+ *        设备路径描述了该句柄所对应设备的位置。\n
+ *        设备路径的大小可由组成设备路径的各结构体确定。
+ */
 struct EFI_DEVICE_PATH_PROTOCOL
 {
-	UINT8 Type;///< 0x01 Hardware Device Path.
-                    ///< 0x02 ACPI Device Path.
-                    ///< 0x03 Messaging Device Path.
-                    ///< 0x04 Media Device Path.
-                    ///< 0x05 BIOS Boot Specification Device Path.
-                    ///< 0x7F End of Hardware Device Path.
-	UINT8 SubType;///< Varies by Type
-                    ///< 0xFF End Entire Device Path, or
-                    ///< 0x01 End This Instance of a Device Path and start a new
-                    ///< Device Path.
-	UINT8 Length[2];///< Specific Device Path data. Type and Sub-Type define
-                      ///< type of data. Size of data is included in Length.
+	UINT8 Type;///< 0x01硬件设备路径。
+                    ///< 0x02 ACPI设备路径。
+                    ///< 0x03消息设备路径。
+                    ///< 0x04介质设备路径。
+                    ///< 0x05 BIOS启动规范设备路径。
+                    ///< 0x7F硬件设备路径结束。
+	UINT8 SubType;///< 随Type而异。
+                    ///< 0xFF结束整个设备路径，或
+                    ///< 0x01结束设备路径的此实例并开始新的
+                    ///< 设备路径。
+	UINT8 Length[2];///< 特定的设备路径数据。Type和SubType定义
+                      ///< 数据的类型。数据大小包含在Length中。
 };
 
 using EFI_DEVICE_PATH = EFI_DEVICE_PATH_PROTOCOL;

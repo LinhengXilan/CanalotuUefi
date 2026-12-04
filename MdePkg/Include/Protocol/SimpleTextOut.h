@@ -1,11 +1,11 @@
 /**
- * @file Protocol/SimpleTextOut.h
+ * @file Include/Protocol/SimpleTextOut.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  * 
- * @brief UEFI 2.0规范中的简单文本输出协议。
- *        对非常简单的基于文本的输出设备（如VGA文本模式或串行终端）进行抽象。
+ * @brief UEFI 2.0规范中的简单文本输出协议。\n
+ *        对非常简单的基于文本的输出设备（如VGA文本模式或串行终端）进行抽象。\n
  *        简单文本输出协议实例可以表示单个硬件设备，也可以表示由多个物理设备聚合而成的虚拟设备。
  *  
  * @copyright Copyright (c) 2006 - 2018, Intel Corporation. All rights reserved.<BR>
@@ -18,8 +18,8 @@
 
 #include <Uefi/UefiBaseType.h>
 
-constexpr EFI_GUID EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL_GUID = { 0x387477c2, 0x69c7, 0x11d2,{ 0x8e, 0x39, 0x0, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
-constexpr EFI_GUID SIMPLE_TEXT_OUTPUT_PROTOCOL = EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL_GUID;
+inline constexpr EFI_GUID EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL_GUID = { 0x387477c2, 0x69c7, 0x11d2,{ 0x8e, 0x39, 0x0, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
+inline constexpr EFI_GUID SIMPLE_TEXT_OUTPUT_PROTOCOL = EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL_GUID;
 
 
 /* vvv 所需EFI Unicode方框绘制字符的定义 vvv */
@@ -80,7 +80,7 @@ constexpr UINT16 ARROW_UP    = 0x2191;
 constexpr UINT16 ARROW_RIGHT = 0x2192;
 constexpr UINT16 ARROW_DOWN  = 0x2193;
 
-/* vvv EFI 控制台颜色 vvv */
+/* vvv EFI控制台颜色 vvv */
 constexpr UINT16 EFI_BLACK        = 0x00;
 constexpr UINT16 EFI_BLUE         = 0x01;
 constexpr UINT16 EFI_GREEN        = 0x02;
@@ -100,11 +100,10 @@ constexpr UINT16 EFI_YELLOW       = EFI_BROWN | EFI_BRIGHT;
 constexpr UINT16 EFI_WHITE = EFI_BLUE | EFI_GREEN | EFI_RED | EFI_BRIGHT;
 
 /**
- * @brief
- *  宏以原始形式接受颜色值，以创建一个值，该值在单个字节中同时表示前景色和背景色。
- *  对于前景色，EFI_* 的有效值范围为 EFI_BLACK(0x00) 到 EFI_WHITE(0x0F)。
- *  在背景方面，只有EFI_BLACK（黑色）、EFI_BLUE（蓝色）、EFI_GREEN（绿色）、EFI_CYAN（青色）、EFI_RED（红色）、EFI_MAGENTA（洋红色）、EFI_BROWN（棕色）和EFI_LIGHTGRAY（浅灰色）是可接受的
- *  请勿将EFI_BACKGROUND_xxx值与此宏一起使用。
+ * @brief 宏以原始形式接受颜色值，生成一个在单个字节中同时表示前景色和背景色的值。\n
+ *        对于前景色，EFI_* 的有效值范围为EFI_BLACK(0x00)到EFI_WHITE(0x0F)。\n
+ *        对于背景色，只有EFI_BLACK（黑色）、EFI_BLUE（蓝色）、EFI_GREEN（绿色）、EFI_CYAN（青色）、EFI_RED（红色）、EFI_MAGENTA（洋红色）、EFI_BROWN（棕色）和EFI_LIGHTGRAY（浅灰色）是可接受的。\n
+ *        请勿将EFI_BACKGROUND_xxx值与此宏一起使用。
  */
 #define EFI_TEXT_ATTR(Foreground, Background)  ((Foreground) | ((Background) << 4))
 
@@ -118,34 +117,32 @@ constexpr UINT16 EFI_BACKGROUND_BROWN     = EFI_BACKGROUND_GREEN | EFI_BACKGROUN
 constexpr UINT16 EFI_BACKGROUND_LIGHTGRAY = EFI_BACKGROUND_BLUE | EFI_BACKGROUND_GREEN | EFI_BACKGROUND_RED;
 
 /**
- * @brief
- *  我们目前定义了0 - 7F的属性用于颜色操作。
- *  为了在内部处理特定字符的本地显示特性，第7位表示字符的本地字形表示。
- *  如果启用，将从宽字符数据库中提取字形，并在本地显示为宽字符（16 X 19 对比 8 X 19）。
- *  如果第7位为关闭状态，则将使用窄字形数据库。
- *  这不会影响发送至非本地显示器（如串行或局域网控制台）的信息。
+ * @brief 我们目前定义了0 - 7F的属性用于颜色操作。\n
+ *        为了在内部处理特定字符的本地显示特性，第7位表示字符的本地字形表示。\n
+ *        如果启用，将从宽字符数据库中提取字形，并在本地显示为宽字符（16 X 19对比8 X 19）。\n
+ *        如果第7位为关闭状态，则将使用窄字形数据库。\n
+ *        这不会影响发送至非本地显示器（如串行或局域网控制台）的信息。
  */
 constexpr UINT8 EFI_WIDE_ATTRIBUTE = 0x80;
 
 struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL;
 
 /**
- * @brief 重置文本输出设备的硬件，并可选择运行诊断程序.
+ * @brief 重置文本输出设备的硬件，并可选择运行诊断程序。
  *
  * @param [in] This                 协议实例指针。
  * @param [in] ExtendedVerification 在重置过程中，驱动程序可能会对设备执行更全面的验证操作。
  *
  * @retval EFI_SUCCESS       文本输出设备已重置。
  * @retval EFI_DEVICE_ERROR  文本输出设备运行不正常，且无法重置。
- *
-**/
+ */
 using EFI_TEXT_RESET = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This, IN BOOLEAN ExtendedVerification);
 
 /**
  * @brief 将字符串写入输出设备。
  *
  * @param [in] This   协议实例指针。
- * @param [in] String 以NULL结尾的字符串，将在输出设备上显示。
+ * @param [in] String 以NULL结尾的字符串，将在输出设备上显示。\n
  *                    所有输出设备还必须支持本文件中定义的Unicode绘图字符代码。
  *
  * @retval EFI_SUCCESS             字符串被输出到设备上。
@@ -159,10 +156,10 @@ using EFI_TEXT_STRING = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* 
  * @brief 验证字符串中的所有字符是否都可以输出到目标设备。
  *
  * @param [in] This   协议实例指针。
- * @param [in] String 要检查输出设备是否以NULL结尾的字符串。
+ * @param [in] String 要检查能否输出到此设备的、以NULL结尾的字符串。
  *
  * @retval EFI_SUCCESS      该设备能够渲染输出字符串。
- * @retval EFI_UNSUPPORTED  EFI句柄映射的一个或多个输出设备无法呈现字符串中的某些字符。
+ * @retval EFI_UNSUPPORTED  由EFI句柄映射的一个或多个输出设备无法呈现字符串中的某些字符。
  */
 using EFI_TEXT_TEST_STRING = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This, IN CHAR16* String);
 
@@ -193,11 +190,11 @@ using EFI_TEXT_QUERY_MODE = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOC
 using EFI_TEXT_SET_MODE = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This, IN UINTN ModeNumber);
 
 /**
- * @brief  为OutputString()和ClearScreen()函数设置背景色和前景色。
+ * @brief 为OutputString()和ClearScreen()函数设置背景色和前景色。
  *
  * @param [in] This      协议实例指针。
- * @param [in] Attribute 要设置的属性第0至3位表示前景颜色，第4至6位表示背景颜色。
- *                       所有其他位均为未定义，必须为零。
+ * @param [in] Attribute 要设置的属性。第0至3位表示前景颜色，第4至6位表示背景颜色。\n
+ *                       所有其他位均为未定义，必须为零。\n
  *                       此文件中定义了有效的属性。
  *
  * @retval EFI_SUCCESS       属性已设置。
@@ -207,10 +204,9 @@ using EFI_TEXT_SET_MODE = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL
 using EFI_TEXT_SET_ATTRIBUTE = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This, IN UINTN Attribute);
 
 /**
- * @brief
- *  将输出设备的显示内容清除为当前选定的背景颜色。
- *  
- * @param [in] This         协议实例指针。
+ * @brief 将输出设备的显示内容清除为当前选定的背景颜色。
+ *
+ * @param [in] This 协议实例指针。
  *
  * @retval EFI_SUCCESS      操作已成功完成。
  * @retval EFI_DEVICE_ERROR 设备出现错误，无法完成请求。
@@ -220,14 +216,13 @@ using EFI_TEXT_SET_ATTRIBUTE = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PRO
 using EFI_TEXT_CLEAR_SCREEN = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This);
 
 /**
- * @brief
- *  设置光标位置的当前坐标
+ * @brief 设置光标位置的当前坐标。
  *
  * @param [in] This   协议实例指针。
- * @param [in] Column 设置光标的位置。
- *					  大于或等于零，且小于QueryMode()函数所确定的列数和行数。
- * @param [in] Row    设置光标的位置。
- *					  大于或等于零，且小于QueryMode()函数所确定的列数和行数。
+ * @param [in] Column 设置光标的位置。\n
+ *                    大于或等于零，且小于QueryMode()函数所确定的列数和行数。
+ * @param [in] Row    设置光标的位置。\n
+ *                    大于或等于零，且小于QueryMode()函数所确定的列数和行数。
  *
  * @retval EFI_SUCCESS      操作已成功完成。
  * @retval EFI_DEVICE_ERROR 设备出现错误，无法完成请求。
@@ -237,8 +232,7 @@ using EFI_TEXT_CLEAR_SCREEN = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROT
 using EFI_TEXT_SET_CURSOR_POSITION = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This, IN UINTN Column, IN UINTN Row);
 
 /**
- * @brief
- *  使光标可见或不可见
+ * @brief 使光标可见或不可见。
  *
  * @param [in] This    协议实例指针。
  * @param [in] Visible 如果为TRUE，则光标设置为可见。如果为FALSE，则光标设置为不可见。
@@ -253,15 +247,14 @@ using EFI_TEXT_ENABLE_CURSOR = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_OUTPUT_PRO
 /**
  * @struct EFI_SIMPLE_TEXT_OUTPUT_MODE
  * 
- * @brief
- *  简单文本输出协议所指向的模式结构。
+ * @brief 简单文本输出协议所指向的模式结构。
  */
 struct EFI_SIMPLE_TEXT_OUTPUT_MODE
 {
 	INT32 MaxMode; ///< QueryMode()和SetMode()支持的模式数量。
 	/* vvv 当前设置 vvv */
 	INT32 Mode; ///< 输出设备的文本模式。
-	INT32 Attribute; ///< 当前角色输出属性。
+	INT32 Attribute; ///< 当前字符输出属性。
 	INT32 CursorColumn; ///< 光标所在的列。
 	INT32 CursorRow; ///< 光标所在的行。
 	INT32 CursorVisible; ///< 光标当前是否可见。
@@ -270,10 +263,9 @@ struct EFI_SIMPLE_TEXT_OUTPUT_MODE
 /**
  * @struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL
  * 
- * @brief
- *  SIMPLE_TEXT_OUTPUT协议用于控制基于文本的输出设备。
- *  这是作为ConsoleOut或StandardError设备提供的任何句柄所必需的最低协议。
- *  此外，此类设备支持的最低文本模式至少为80 x 25个字符。
+ * @brief SIMPLE_TEXT_OUTPUT协议用于控制基于文本的输出设备。\n
+ *        这是作为ConsoleOut或StandardError设备提供的任何句柄所必需的最低协议。\n
+ *        此外，此类设备支持的最低文本模式至少为80 x 25个字符。
  */
 struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL
 {

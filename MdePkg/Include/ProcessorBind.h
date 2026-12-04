@@ -1,8 +1,8 @@
 /**
- * @file ProcessorBind.h
+ * @file Include/ProcessorBind.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  *
  * @brief 处理器或编译器的特定定义和x64（Intel 64, AMD64）类型。
  *
@@ -60,37 +60,37 @@ using INT8 = signed char;
 using CHAR8 = char;
 
 /**
- * @brief 2字节字符。
- *  除非另有指定，所有字符串都以Unicode 2.1和ISO/IEC 10646标准定义的UTF-16编码格式存储。
+ * @brief 2字节字符。\n
+ *        除非另有指定，所有字符串都以Unicode 2.1和ISO/IEC 10646标准定义的UTF-16编码格式存储。
  */
 using CHAR16 = UINT16;
 
 /**
- * @brief 逻辑布尔值。
- *  用1字节存储0作为FALSE或存储1作为TRUE。
- *  其他值未定义。
+ * @brief 逻辑布尔值。\n
+ *        用1字节存储0作为FALSE或存储1作为TRUE。\n
+ *        其他值未定义。
  */
 using BOOLEAN = UINT8;
 
 /**
- * @brief 本机宽度的无符号值。
- *  在支持的32位处理器指令上为4个字节，在支持的64位处理器指令上占用8个字节。
+ * @brief 本机宽度的无符号值。\n
+ *        在支持的32位处理器指令上为4个字节，在支持的64位处理器指令上占用8个字节。
  */
 using UINTN = UINT64;
 
 /**
- * @brief 本机宽度的有符号值。
- *  在支持的32位处理器指令上为4个字节，在支持的64位处理器指令上占用8个字节。
+ * @brief 本机宽度的有符号值。\n
+ *        在支持的32位处理器指令上为4个字节，在支持的64位处理器指令上占用8个字节。
  */
 using INTN = INT64;
 
 /**
- * @brief A value of native width with the highest bit set.
+ * @brief 最高位被置位的本机宽度值。
  */
 #define MAX_BIT 0x8000000000000000ull
 
 /**
- * @brief A value of native width with the two highest bits set.
+ * @brief 最高两位均被置位的本机宽度值。
  */
 #define MAX_2_BITS  0xC000000000000000ULL
 
