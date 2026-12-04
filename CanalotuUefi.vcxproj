@@ -81,7 +81,8 @@
       <TreatWChar_tAsBuiltInType>false</TreatWChar_tAsBuiltInType>
       <RuntimeTypeInfo>false</RuntimeTypeInfo>
       <OpenMPSupport>false</OpenMPSupport>
-      <DisableSpecificWarnings>5045</DisableSpecificWarnings>
+      <DisableSpecificWarnings>5045;26819</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -97,8 +98,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>false</SDLCheck>
-      <PreprocessorDefinitions>
-      </PreprocessorDefinitions>
+      <PreprocessorDefinitions>MDEPKG_NDEBUG</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
@@ -113,7 +113,8 @@
       <TreatWChar_tAsBuiltInType>false</TreatWChar_tAsBuiltInType>
       <RuntimeTypeInfo>false</RuntimeTypeInfo>
       <OpenMPSupport>false</OpenMPSupport>
-      <DisableSpecificWarnings>5045</DisableSpecificWarnings>
+      <DisableSpecificWarnings>5045;26819</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -128,6 +129,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MdePkg\Include\Base.h" />
+    <ClInclude Include="MdePkg\Include\Library\BaseLib.h" />
+    <ClInclude Include="MdePkg\Include\Library\CanalotuPcdLib.h" />
+    <ClInclude Include="MdePkg\Include\Library\DebugLib.h" />
+    <ClInclude Include="MdePkg\Include\Library\MemoryAllocationLib.h" />
+    <ClInclude Include="MdePkg\Include\Library\PrintLib.h" />
+    <ClInclude Include="MdePkg\Include\Library\UefiApplicationEntryPoint.h" />
+    <ClInclude Include="MdePkg\Include\Library\UefiBootServicesTableLib.h" />
+    <ClInclude Include="MdePkg\Include\Library\UefiLib.h" />
     <ClInclude Include="MdePkg\Include\Protocol\DevicePath.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleTextIn.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleTextOut.h" />
@@ -136,9 +145,23 @@
     <ClInclude Include="MdePkg\Include\ProcessorBind.h" />
     <ClInclude Include="MdePkg\Include\Uefi\UefiMultiPhase.h" />
     <ClInclude Include="MdePkg\Include\Uefi\UefiSpec.h" />
+    <ClInclude Include="MdePkg\Library\BaseLib\BaseLibInternals.h" />
+    <ClInclude Include="MdePkg\Library\BasePrintLib\PrintLibInternal.h" />
+    <ClInclude Include="MdePkg\Library\UefiLib\UefiLibInternal.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="MdePkg\Library\BaseDebugLibNull\DebugLib.cpp" />
+    <ClCompile Include="MdePkg\Library\BaseLib\DivU64x32Remainder.cpp" />
+    <ClCompile Include="MdePkg\Library\BaseLib\Math64.cpp" />
+    <ClCompile Include="MdePkg\Library\BaseLib\SafeString.cpp" />
+    <ClCompile Include="MdePkg\Library\BaseLib\Unaligned.cpp" />
+    <ClCompile Include="MdePkg\Library\BasePrintLib\PrintLib.cpp" />
+    <ClCompile Include="MdePkg\Library\BasePrintLib\PrintLibInternal.cpp" />
+    <ClCompile Include="MdePkg\Library\UefiApplicationEntryPoint\UefiApplicationEntryPoint.cpp" />
+    <ClCompile Include="MdePkg\Library\UefiBootServicesTableLib\UefiBootServicesTableLib.cpp" />
     <ClCompile Include="MdePkg\Library\UefiLib\UefiLib.cpp" />
+    <ClCompile Include="MdePkg\Library\UefiLib\UefiLibPrint.cpp" />
+    <ClCompile Include="MdePkg\Library\UefiMemoryAllocationLib\MemoryAllocationLib.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

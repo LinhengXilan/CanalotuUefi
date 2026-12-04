@@ -1,10 +1,10 @@
 /**
- * @file Protocol/SimpleTextIn.h
+ * @file Include/Protocol/SimpleTextIn.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  * 
- * @brief UEFI 2.0规范中的简单文本输入协议。
+ * @brief UEFI 2.0规范中的简单文本输入协议。\n
  *        对非常简单的输入设备（如键盘或串行终端）的抽象。
  *
  * @copyright Copyright (c) 2006 - 2011, Intel Corporation. All rights reserved.<BR>
@@ -17,8 +17,8 @@
 
 #include <Uefi/UefiBaseType.h>
 
-constexpr EFI_GUID EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID = { 0x387477c1, 0x69c7, 0x11d2,{ 0x8e, 0x39, 0x0, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
-constexpr EFI_GUID SIMPLE_INPUT_PROTOCOL = EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID;
+inline constexpr EFI_GUID EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID = { 0x387477c1, 0x69c7, 0x11d2,{ 0x8e, 0x39, 0x0, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
+inline constexpr EFI_GUID SIMPLE_INPUT_PROTOCOL = EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID;
 
 /**
  * @brief 被按下的键的击键信息。
@@ -30,7 +30,7 @@ struct EFI_INPUT_KEY
 };
 
 /**
- * @name 必需的 Unicode 控制字符
+ * @name 必需的Unicode控制字符
  */
 constexpr CHAR16 CHAR_BACKSPACE       = 0x0008;
 constexpr CHAR16 CHAR_TAB             = 0x0009;
@@ -77,9 +77,8 @@ struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL;
 using EFI_INPUT_RESET = EFI_STATUS (EFIAPI*)(IN EFI_SIMPLE_TEXT_INPUT_PROTOCOL* This, IN BOOLEAN ExtendedVerification);
 
 /**
- * @brief
- *  从输入设备读取下一个按键操作。
- *  WaitForKey事件可用于通过WaitForEvent()调用测试是否存在按键操作。
+ * @brief 从输入设备读取下一个按键操作。\n
+ *        WaitForKey事件可用于通过WaitForEvent()调用测试是否存在按键操作。
  *
  * @param [in]  This 协议实例指针。
  * @param [out] Key  一个指向填充了所按按键的击键信息的缓冲区的指针。
@@ -92,9 +91,8 @@ using EFI_INPUT_RESET = EFI_STATUS (EFIAPI*)(IN EFI_SIMPLE_TEXT_INPUT_PROTOCOL* 
 using EFI_INPUT_READ_KEY = EFI_STATUS(EFIAPI*)(IN EFI_SIMPLE_TEXT_INPUT_PROTOCOL* This, OUT EFI_INPUT_KEY* Key);
 
 /**
- * @brief
- *  ConsoleIn设备上使用的是EFI_SIMPLE_TEXT_INPUT_PROTOCOL。
- *  这是ConsoleIn所需的最低协议。
+ * @brief ConsoleIn设备上使用的是EFI_SIMPLE_TEXT_INPUT_PROTOCOL。\n
+ *        这是ConsoleIn所需的最低协议。
  */
 struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL
 {

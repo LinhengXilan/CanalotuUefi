@@ -1,8 +1,8 @@
 /**
- * @file Uefi.h
+ * @file Include/Uefi.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  * 
  * @brief MdePkg中UEFI、UEFI_APPLICATION类型模块的根包含文件。
  *        这是UEFI和UEFI_APPLICATION类型的任意模块的包含文件。

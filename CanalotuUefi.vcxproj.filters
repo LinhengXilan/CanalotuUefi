@@ -45,9 +45,75 @@
     <ClInclude Include="MdePkg\Include\Protocol\DevicePath.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\UefiLib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Library\UefiLib\UefiLibInternal.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\DebugLib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\MemoryAllocationLib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\PrintLib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\UefiBootServicesTableLib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\CanalotuPcdLib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Library\BasePrintLib\PrintLibInternal.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\BaseLib.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Library\BaseLib\BaseLibInternals.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="MdePkg\Include\Library\UefiApplicationEntryPoint.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="MdePkg\Library\UefiLib\UefiLibPrint.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\BaseDebugLibNull\DebugLib.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\UefiMemoryAllocationLib\MemoryAllocationLib.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\UefiBootServicesTableLib\UefiBootServicesTableLib.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\BasePrintLib\PrintLib.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\BasePrintLib\PrintLibInternal.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\BaseLib\SafeString.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\BaseLib\DivU64x32Remainder.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\BaseLib\Math64.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\BaseLib\Unaligned.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="MdePkg\Library\UefiLib\UefiLib.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="MdePkg\Library\UefiApplicationEntryPoint\UefiApplicationEntryPoint.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

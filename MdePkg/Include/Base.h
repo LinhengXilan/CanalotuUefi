@@ -1,8 +1,8 @@
 /**
- * @file Base.h
+ * @file Include/Base.h
  * @author LinhengXilan
- * @version 0.0.0.1
- * @date 2026-11-29
+ * @version 0.0.0.2
+ * @date 2026-12-5
  * 
  * @brief MdePkg中base类型模块的根包含文件。
  *        这是任何base类型模块的包含文件。
@@ -21,9 +21,24 @@
 #include <ProcessorBind.h>
 
 /**
- * @brief
- *  包含唯一标识符值的128位缓冲区。
- *  除非另有说明，否则按64位边界对齐。
+ * @brief 应与ANALYZER_NORETURN配合使用，以避免出现'noreturn'返回警告。
+ */
+#ifndef ANALYZER_UNREACHABLE
+/**
+ * @brief 向分析器表明此调用不可达。\n
+ *        这不包括编译器。
+ */
+#define ANALYZER_UNREACHABLE()
+#endif
+
+/**
+ * @brief 在所有编译器和链接器优化完成后，如果没有任何对该全局变量的引用，则将其从链接映像中删除。
+ */
+#define GLOBAL_REMOVE_IF_UNREFERENCED
+
+/**
+ * @brief 包含唯一标识符值的128位缓冲区。\n
+ *        除非另有说明，否则按64位边界对齐。
  */
 struct GUID
 {
@@ -32,11 +47,6 @@ struct GUID
 	UINT16 Data3;
 	UINT8 Data4[8];
 };
-
-/**
- * @brief 所有执行阶段通用的状态码。
- */
-using RETURN_STATUS = UINTN;
 
 /**
  * @brief 基准是只读的。
@@ -52,6 +62,8 @@ using RETURN_STATUS = UINTN;
  * @brief 表达式的值可在编译期计算
  */
 #define CONSTEXPR constexpr
+
+#define INLINE inline
 
 /**
  * @brief 未声明类型。
@@ -74,9 +86,200 @@ using VOID = void;
 #define OPTIONAL
 
 /**
+ * @brief 布尔真值。\n
+ *        UEFI规范将此值定义为1，但此形式更具可移植性。
+ */
+CONSTEXPR BOOLEAN TRUE = 1 == 1;
+
+/**
+ * @brief 布尔假值。\n
+ *        UEFI规范将此值定义为1，但此形式更具可移植性。
+ */
+CONSTEXPR BOOLEAN FALSE = 0 == 1;
+
+/**
+ * @brief 空指针
+ */
+#define NULL nullptr
+
+/**
+ * @brief 空字符。
+ */
+CONSTEXPR CHAR16 CHAR_NULL = 0x0000;
+
+/**
+ * @brief 常见UEFI数据类型的最大值。
+ */
+CONSTEXPR INT8 MAX_INT8		= 0x7F;
+CONSTEXPR UINT8 MAX_UINT8   = 0xFF;
+CONSTEXPR INT16 MAX_INT16   = 0x7FFF;
+CONSTEXPR UINT16 MAX_UINT16 = 0xFFFF;
+CONSTEXPR INT32 MAX_INT32   = 0x7FFFFFFF;
+CONSTEXPR UINT32 MAX_UINT32 = 0xFFFFFFFF;
+CONSTEXPR INT64 MAX_INT64   = 0x7FFFFFFFFFFFFFFFULL;
+CONSTEXPR UINT64 MAX_UINT64 = 0xFFFFFFFFFFFFFFFFULL;
+
+/**
+ * @brief 有符号UEFI数据类型的最小值。
+ */
+CONSTEXPR INT8 MIN_INT8  = -127 - 1;
+CONSTEXPR INT16 MIN_INT16 = -32767 - 1;
+CONSTEXPR INT32 MIN_INT32 = -2147483647 - 1;
+CONSTEXPR INT64 MIN_INT64 = -9223372036854775807LL - 1;
+
+CONSTEXPR UINT32 BIT0  = 0x00000001;
+CONSTEXPR UINT32 BIT1  = 0x00000002;
+CONSTEXPR UINT32 BIT2  = 0x00000004;
+CONSTEXPR UINT32 BIT3  = 0x00000008;
+CONSTEXPR UINT32 BIT4  = 0x00000010;
+CONSTEXPR UINT32 BIT5  = 0x00000020;
+CONSTEXPR UINT32 BIT6  = 0x00000040;
+CONSTEXPR UINT32 BIT7  = 0x00000080;
+CONSTEXPR UINT32 BIT8  = 0x00000100;
+CONSTEXPR UINT32 BIT9  = 0x00000200;
+CONSTEXPR UINT32 BIT10 = 0x00000400;
+CONSTEXPR UINT32 BIT11 = 0x00000800;
+CONSTEXPR UINT32 BIT12 = 0x00001000;
+CONSTEXPR UINT32 BIT13 = 0x00002000;
+CONSTEXPR UINT32 BIT14 = 0x00004000;
+CONSTEXPR UINT32 BIT15 = 0x00008000;
+CONSTEXPR UINT32 BIT16 = 0x00010000;
+CONSTEXPR UINT32 BIT17 = 0x00020000;
+CONSTEXPR UINT32 BIT18 = 0x00040000;
+CONSTEXPR UINT32 BIT19 = 0x00080000;
+CONSTEXPR UINT32 BIT20 = 0x00100000;
+CONSTEXPR UINT32 BIT21 = 0x00200000;
+CONSTEXPR UINT32 BIT22 = 0x00400000;
+CONSTEXPR UINT32 BIT23 = 0x00800000;
+CONSTEXPR UINT32 BIT24 = 0x01000000;
+CONSTEXPR UINT32 BIT25 = 0x02000000;
+CONSTEXPR UINT32 BIT26 = 0x04000000;
+CONSTEXPR UINT32 BIT27 = 0x08000000;
+CONSTEXPR UINT32 BIT28 = 0x10000000;
+CONSTEXPR UINT32 BIT29 = 0x20000000;
+CONSTEXPR UINT32 BIT30 = 0x40000000;
+CONSTEXPR UINT32 BIT31 = 0x80000000;
+CONSTEXPR UINT64 BIT32 = 0x0000000100000000ull;
+CONSTEXPR UINT64 BIT33 = 0x0000000200000000ull;
+CONSTEXPR UINT64 BIT34 = 0x0000000400000000ull;
+CONSTEXPR UINT64 BIT35 = 0x0000000800000000ull;
+CONSTEXPR UINT64 BIT36 = 0x0000001000000000ull;
+CONSTEXPR UINT64 BIT37 = 0x0000002000000000ull;
+CONSTEXPR UINT64 BIT38 = 0x0000004000000000ull;
+CONSTEXPR UINT64 BIT39 = 0x0000008000000000ull;
+CONSTEXPR UINT64 BIT40 = 0x0000010000000000ull;
+CONSTEXPR UINT64 BIT41 = 0x0000020000000000ull;
+CONSTEXPR UINT64 BIT42 = 0x0000040000000000ull;
+CONSTEXPR UINT64 BIT43 = 0x0000080000000000ull;
+CONSTEXPR UINT64 BIT44 = 0x0000100000000000ull;
+CONSTEXPR UINT64 BIT45 = 0x0000200000000000ull;
+CONSTEXPR UINT64 BIT46 = 0x0000400000000000ull;
+CONSTEXPR UINT64 BIT47 = 0x0000800000000000ull;
+CONSTEXPR UINT64 BIT48 = 0x0001000000000000ull;
+CONSTEXPR UINT64 BIT49 = 0x0002000000000000ull;
+CONSTEXPR UINT64 BIT50 = 0x0004000000000000ull;
+CONSTEXPR UINT64 BIT51 = 0x0008000000000000ull;
+CONSTEXPR UINT64 BIT52 = 0x0010000000000000ull;
+CONSTEXPR UINT64 BIT53 = 0x0020000000000000ull;
+CONSTEXPR UINT64 BIT54 = 0x0040000000000000ull;
+CONSTEXPR UINT64 BIT55 = 0x0080000000000000ull;
+CONSTEXPR UINT64 BIT56 = 0x0100000000000000ull;
+CONSTEXPR UINT64 BIT57 = 0x0200000000000000ull;
+CONSTEXPR UINT64 BIT58 = 0x0400000000000000ull;
+CONSTEXPR UINT64 BIT59 = 0x0800000000000000ull;
+CONSTEXPR UINT64 BIT60 = 0x1000000000000000ull;
+CONSTEXPR UINT64 BIT61 = 0x2000000000000000ull;
+CONSTEXPR UINT64 BIT62 = 0x4000000000000000ull;
+CONSTEXPR UINT64 BIT63 = 0x8000000000000000ull;
+
+
+
+/**
+ * @brief 返回参数按sizeof (UINTN)对齐后的大小。
+ *
+ * @param n 要对齐的参数大小。
+ *
+ * @return 对齐后的大小。
+ */
+#define _INT_SIZE_OF(n) ((sizeof(n) + sizeof(UINTN) - 1) & ~(sizeof(UINTN) - 1))
+
+/**
+ * @brief 用于遍历参数列表的变量。\n
+ *        此类型可能因实现而异，可以是数组或结构体。
+ */
+using VA_LIST = CHAR8*;
+
+/**
+ * @brief 根据紧接在可变参数列表之前的参数名，获取指向可变参数列表开头的指针。\n
+ *        此函数将Marker初始化为指向紧跟在Parameter之后的可变参数列表的开头。\n
+ *        计算参数列表中下一个参数指针的方法遵循EFIAPI ABI，具体由CPU决定。
+ *
+ * @param Marker    用于遍历参数列表的VA_LIST。
+ * @param Parameter 紧接在可变参数列表之前的参数名。
+ *
+ * @return 指向可变参数列表开头的指针。
+ */
+#define VA_START(Marker, Parameter) (Marker = (VA_LIST) ((UINTN) & (Parameter) + _INT_SIZE_OF(Parameter)))
+
+/**
+ * @brief 从可变参数列表中返回指定类型的参数，并更新指向可变参数列表的指针使其指向下一个参数。\n
+ *        此函数从Marker指定的可变参数列表开头返回TYPE指定类型的参数。\n
+ *        随后Marker被更新为指向可变参数列表中的下一个参数。\n
+ *        计算参数列表中下一个参数指针的方法遵循EFIAPI ABI，具体由CPU决定。
+ *
+ * @param Marker 用于遍历参数列表的VA_LIST。
+ * @param TYPE   要从可变参数列表开头获取的参数类型。
+ *
+ * @return 由TYPE指定类型的参数。
+ */
+#define VA_ARG(Marker, TYPE) (*(TYPE*)((Marker += _INT_SIZE_OF(TYPE)) - _INT_SIZE_OF(TYPE)))
+
+/**
+ * @brief 终止可变参数列表的使用。\n
+ *        此函数对Marker进行初始化，使其不能再与VA_ARG()一起使用。\n
+ *        使用此宏后，访问可变参数列表的唯一方法是再次使用VA_START()。
+ *
+ * @param Marker 用于遍历参数列表的VA_LIST。
+ */
+#define VA_END(Marker) (Marker = (VA_LIST)0)
+
+/**
+ * @brief 指向存储在内存缓冲区中的可变参数列表开头的指针。等同于UINT8 *。
+ */
+using BASE_LIST = UINTN*;
+
+/**
+ * @brief 以sizeof(UINTN)为单位返回数据类型的大小，并向上取整到最近的UINTN边界。
+ *
+ * @param TYPE 要确定大小的数据类型。
+ *
+ * @return TYPE的大小，以sizeof (UINTN)为单位向上取整到最近的UINTN边界。
+ */
+#define _BASE_INT_SIZE_OF(TYPE)  ((sizeof(TYPE) + sizeof(UINTN) - 1) / sizeof(UINTN))
+
+/**
+ * @brief 从可变参数列表中返回指定类型的参数，并更新指向可变参数列表的指针使其指向下一个参数。
+ *
+ * @note 此函数从Marker指定的可变参数列表开头返回TYPE指定类型的参数。\n
+ *       随后Marker被更新为指向可变参数列表中的下一个参数。\n
+ *       计算参数列表中下一个参数指针的方法遵循EFIAPI ABI，具体由CPU决定。
+ *
+ * @param Marker 指向可变参数列表开头的指针。
+ * @param TYPE   要从可变参数列表开头获取的参数类型。
+ *
+ * @return 由TYPE指定类型的参数。
+ */
+#define BASE_ARG(Marker, TYPE)  (*(TYPE*)((Marker += _BASE_INT_SIZE_OF(TYPE)) - _BASE_INT_SIZE_OF(TYPE)))
+
+/**
+ * @brief 所有执行阶段通用的状态码。
+ */
+using RETURN_STATUS = UINTN;
+
+/**
  * @brief 生成一个最高位被置位的RETURN_STATUS错误码。
  *
- * @param [in] StatusCode 要转换为错误码的状态码值。
+ * @param [in] StatusCode 要转换为错误码的状态码值。\n
  *                        必须在0x00000000..0x7FFFFFFF范围内。
  *
  * @return 将StatusCode的最高位置位后得到的值。
@@ -86,7 +289,7 @@ CONSTEXPR RETURN_STATUS ENCODE_ERROR(CONST UINT64 StatusCode) { return MAX_BIT |
 /**
  * @brief 生成一个最高位被清零的RETURN_STATUS警告码。
  *
- * @param [in] StatusCode 要转换为警告码的状态码值。
+ * @param [in] StatusCode 要转换为警告码的状态码值。\n
  *                        必须在0x00000000..0x7FFFFFFF范围内。
  *
  * @return StatusCode的最高位被清零后的值。
@@ -265,7 +468,7 @@ CONSTEXPR RETURN_STATUS RETURN_INVALID_LANGUAGE = ENCODE_ERROR(32);
 CONSTEXPR RETURN_STATUS RETURN_COMPROMISED_DATA = ENCODE_ERROR(33);
 
 /**
- *  存在地址冲突的地址分配。
+ * @brief 存在地址冲突的地址分配。
  */
 CONSTEXPR RETURN_STATUS RETURN_IP_ADDRESS_CONFLICT = ENCODE_ERROR(34);
 
@@ -280,7 +483,7 @@ CONSTEXPR RETURN_STATUS RETURN_HTTP_ERROR = ENCODE_ERROR(35);
 CONSTEXPR RETURN_STATUS RETURN_WARN_UNKNOWN_GLYPH = ENCODE_WARNING(1);
 
 /**
- *  句柄已关闭，但文件未被删除。
+ * @brief 句柄已关闭，但文件未被删除。
  */
 CONSTEXPR RETURN_STATUS RETURN_WARN_DELETE_FAILURE = ENCODE_WARNING(2);
 
@@ -308,5 +511,46 @@ CONSTEXPR RETURN_STATUS RETURN_WARN_FILE_SYSTEM = ENCODE_WARNING(6);
  * @brief 该操作将跨越系统重置进行处理。
  */
 CONSTEXPR RETURN_STATUS RETURN_WARN_RESET_REQUIRED = ENCODE_WARNING(7);
+
+/**
+ * @brief 返回由2个ASCII字符构造的16位签名。\n
+ *        此宏返回由A和B指定的两个ASCII字符构造的16位值。
+ *
+ * @param A 第一个ASCII字符。
+ * @param B 第二个ASCII字符。
+ *
+ * @return 由A和B指定的两个ASCII字符构造的16位值。
+ */
+#define SIGNATURE_16(A, B) ((A) | (B << 8))
+
+/**
+ * @brief 返回由4个ASCII字符构造的32位签名。\n
+ *        此宏返回由A、B、C和D指定的四个ASCII字符构造的32位值。
+ *
+ * @param A 第一个ASCII字符。
+ * @param B 第二个ASCII字符。
+ * @param C 第三个ASCII字符。
+ * @param D 第四个ASCII字符。
+ *
+ * @return 由A、B、C和D指定的四个ASCII字符构造的32位值。
+ */
+#define SIGNATURE_32(A, B, C, D) (SIGNATURE_16(A, B) | (SIGNATURE_16(C, D) << 16))
+
+/**
+ * @brief 返回由8个ASCII字符构造的64位签名。\n
+ *        此宏返回由A、B、C、D、E、F、G和H指定的八个ASCII字符构造的64位值。
+ *
+ * @param A 第一个ASCII字符。
+ * @param B 第二个ASCII字符。
+ * @param C 第三个ASCII字符。
+ * @param D 第四个ASCII字符。
+ * @param E 第五个ASCII字符。
+ * @param F 第六个ASCII字符。
+ * @param G 第七个ASCII字符。
+ * @param H 第八个ASCII字符。
+ *
+ * @return 由A、B、C、D、E、F、G和H指定的八个ASCII字符构造的64位值。
+ */
+#define SIGNATURE_64(A, B, C, D, E, F, G, H) (SIGNATURE_32(A, B, C, D) | ((UINT64)(SIGNATURE_32(E, F, G, H)) << 32))
 
 #endif
