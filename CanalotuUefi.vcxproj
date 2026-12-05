@@ -150,6 +150,7 @@
     <ClInclude Include="MdePkg\Library\UefiLib\UefiLibInternal.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="MdePkg\Example\UefiMain.cpp" />
     <ClCompile Include="MdePkg\Library\BaseDebugLibNull\DebugLib.cpp" />
     <ClCompile Include="MdePkg\Library\BaseLib\DivU64x32Remainder.cpp" />
     <ClCompile Include="MdePkg\Library\BaseLib\Math64.cpp" />

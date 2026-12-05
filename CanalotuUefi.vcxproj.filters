@@ -116,5 +116,8 @@
     <ClCompile Include="MdePkg\Library\UefiApplicationEntryPoint\UefiApplicationEntryPoint.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="MdePkg\Example\UefiMain.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
