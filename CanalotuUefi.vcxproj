@@ -16,6 +16,7 @@
     <ProjectGuid>{2a9f78e1-1dc7-4a68-a8e6-b248a956a824}</ProjectGuid>
     <RootNamespace>CanalotuUefi</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>CanalotuUefi</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
@@ -138,6 +139,7 @@
     <ClInclude Include="MdePkg\Include\Library\UefiBootServicesTableLib.h" />
     <ClInclude Include="MdePkg\Include\Library\UefiLib.h" />
     <ClInclude Include="MdePkg\Include\Protocol\DevicePath.h" />
+    <ClInclude Include="MdePkg\Include\Protocol\SimpleFileSystem.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleTextIn.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleTextOut.h" />
     <ClInclude Include="MdePkg\Include\Uefi.h" />
