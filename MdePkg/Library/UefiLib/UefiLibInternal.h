@@ -1,8 +1,8 @@
 /**
  * @file Library/UefiLib/UefiLibInternal.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.6
+ * @date 2026-12-8
  *
  * @brief UefiLib的内部包含文件。
  *
@@ -11,8 +11,8 @@
  *            SPDX-License-Identifier: BSD-2-Clause-Patent
  */
 
-#ifndef UEFILIB_UEFILIBINTERNAL_H
-#define UEFILIB_UEFILIBINTERNAL_H
+#ifndef _UEFILIB_UEFILIBINTERNAL_H_
+#define _UEFILIB_UEFILIBINTERNAL_H_
 
 #include <Uefi.h>
 #include <Library/DebugLib.h>

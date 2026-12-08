@@ -1,8 +1,8 @@
 /**
  * @file Library/BasePrintLib/PrintLibInternal.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.6
+ * @date 2026-12-8
  *
  * @brief 基础打印库实例的内部函数定义。
  *
@@ -11,8 +11,8 @@
  *            SPDX-License-Identifier: BSD-2-Clause-Patent
  */
 
-#ifndef PRINTLIBINTERNAL_H
-#define PRINTLIBINTERNAL_H
+#ifndef _BASEPRINTLIB_PRINTLIBINTERNAL_H_
+#define _BASEPRINTLIB_PRINTLIBINTERNAL_H_
 
 #include <Base.h>
 #include <Library/PrintLib.h>

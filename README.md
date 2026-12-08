@@ -5,6 +5,10 @@ CanalotuUefi是基于edk2的无需edk2构建系统的UEFI库，使用C++重写�
 
 更新进度取决于我的需求。  
 
+@author LinhengXilan
+@version 0.0.0.5
+@date 2026-12-7
+
 ## 版本
 0.0.0.1
 

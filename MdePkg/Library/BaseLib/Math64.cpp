@@ -1,10 +1,10 @@
 /**
  * @file Library/BaseLib/Math64.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.6
+ * @date 2026-12-8
  * 
- * @brief 需要编译器提供64位算术支持的叶级数学辅助函数。
+ * @brief 需要编译器提供64位算术支持的数学辅助函数。
  *
  * @copyright Copyright (c) 2006 - 2010, Intel Corporation. All rights reserved.<BR>
  *            Copyright (c) 2026 LinhengXilan.
@@ -17,7 +17,7 @@ UINT64 EFIAPI InternalMathDivRemU64x32(IN UINT64 Dividend, IN UINT32 Divisor, OU
 {
     if (Remainder != NULL)
     {
-        *Remainder = (UINT32)(Dividend % Divisor);
+        *Remainder = static_cast<UINT32>(Dividend % Divisor);
     }
     return Dividend / Divisor;
 }
