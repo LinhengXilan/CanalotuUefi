@@ -1,8 +1,8 @@
 /**
  * @file Include/Protocol/DevicePath.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  *
  * @brief UEFI 2.0规范中定义的设备路径协议。\n
  *        从软件的角度来看，设备路径表示通往设备的编程路径。\n
@@ -28,21 +28,16 @@
  */
 struct EFI_DEVICE_PATH_PROTOCOL
 {
-	UINT8 Type;///< 0x01硬件设备路径。
-                    ///< 0x02 ACPI设备路径。
-                    ///< 0x03消息设备路径。
-                    ///< 0x04介质设备路径。
-                    ///< 0x05 BIOS启动规范设备路径。
-                    ///< 0x7F硬件设备路径结束。
-	UINT8 SubType;///< 随Type而异。
-                    ///< 0xFF结束整个设备路径，或
-                    ///< 0x01结束设备路径的此实例并开始新的
-                    ///< 设备路径。
-	UINT8 Length[2];///< 特定的设备路径数据。Type和SubType定义
-                      ///< 数据的类型。数据大小包含在Length中。
+	UINT8 Type; ///< 0x01硬件设备路径。\n
+                ///< 0x02 ACPI设备路径。\n
+                ///< 0x03消息设备路径。\n
+                ///< 0x04介质设备路径。\n
+                ///< 0x05 BIOS启动规范设备路径。\n
+                ///< 0x7F硬件设备路径结束。
+	UINT8 SubType; ///< 随Type而异。\n
+                   ///< 0xFF结束整个设备路径，或0x01结束设备路径的此实例并开始新的设备路径。
+	UINT8 Length[2];///< 特定的设备路径数据。Type和SubType定义数据的类型。数据大小包含在Length中。
 };
-
-using EFI_DEVICE_PATH = EFI_DEVICE_PATH_PROTOCOL;
 
 #pragma pack()
 

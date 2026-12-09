@@ -13,14 +13,14 @@
 
 #include "PrintLibInternal.h"
 
-CONSTEXPR UINTN WARNING_STATUS_NUMBER = 7;
-CONSTEXPR UINTN ERROR_STATUS_NUMBER = 35;
+constexpr UINTN WARNING_STATUS_NUMBER = 7;
+constexpr UINTN ERROR_STATUS_NUMBER = 35;
 
 /**
  * @brief 安全打印检查。
  */
-CONSTEXPR UINT32 RSIZE_MAX = PcdGet32(PcdMaximumUnicodeStringLength);
-CONSTEXPR UINT32 ASCII_RSIZE_MAX = PcdGet32(PcdMaximumAsciiStringLength);
+constexpr UINT32 RSIZE_MAX = PcdGet32(Pcd::MaximumUnicodeStringLength);
+constexpr UINT32 ASCII_RSIZE_MAX = PcdGet32(Pcd::MaximumAsciiStringLength);
 
 #define SAFE_PRINT_CONSTRAINT_CHECK(Expression, RetVal) \
 do                      \
@@ -32,12 +32,12 @@ do                      \
 	}                   \
 } while (FALSE)
 
-GLOBAL_REMOVE_IF_UNREFERENCED INLINE CONSTEXPR CHAR8 mHexStr[] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F' };
+GLOBAL_REMOVE_IF_UNREFERENCED inline constexpr CHAR8 mHexStr[] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F' };
 
 /**
  * @brief 最长字符串：RETURN_WARN_BUFFER_TOO_SMALL => 24个字符加NUL字节。
  */
-GLOBAL_REMOVE_IF_UNREFERENCED INLINE CONSTEXPR CHAR8 mWarningString[][24 + 1] = {
+GLOBAL_REMOVE_IF_UNREFERENCED inline constexpr CHAR8 mWarningString[][24 + 1] = {
 	"Success",                  //  RETURN_SUCCESS                = 0
 	"Warning Unknown Glyph",    //  RETURN_WARN_UNKNOWN_GLYPH     = 1
 	"Warning Delete Failure",   //  RETURN_WARN_DELETE_FAILURE    = 2
@@ -51,7 +51,7 @@ GLOBAL_REMOVE_IF_UNREFERENCED INLINE CONSTEXPR CHAR8 mWarningString[][24 + 1] = 
 /**
  * @brief 最长字符串：RETURN_INCOMPATIBLE_VERSION => 20个字符加NUL字节。
  */
-GLOBAL_REMOVE_IF_UNREFERENCED INLINE CONSTEXPR CHAR8 mErrorString[][20 + 1] = {
+GLOBAL_REMOVE_IF_UNREFERENCED inline constexpr CHAR8 mErrorString[][20 + 1] = {
 	"Load Error",			//  RETURN_LOAD_ERROR             = 1  | MAX_BIT
 	"Invalid Parameter",	//  RETURN_INVALID_PARAMETER      = 2  | MAX_BIT
 	"Unsupported",			//  RETURN_UNSUPPORTED            = 3  | MAX_BIT
@@ -182,7 +182,7 @@ UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN 
 	//    对于Ascii输出，则不得大于ASCII_RSIZE_MAX。
 	if ((Flags & OUTPUT_UNICODE) != 0)
 	{
-		if CONSTEXPR (RSIZE_MAX != 0)
+		if constexpr (RSIZE_MAX != 0)
 		{
 			SAFE_PRINT_CONSTRAINT_CHECK((BufferSize <= RSIZE_MAX), 0);
 		}
@@ -191,7 +191,7 @@ UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN 
 	}
 	else
 	{
-		if CONSTEXPR (ASCII_RSIZE_MAX != 0)
+		if constexpr (ASCII_RSIZE_MAX != 0)
 		{
 			SAFE_PRINT_CONSTRAINT_CHECK((BufferSize <= ASCII_RSIZE_MAX), 0);
 		}
@@ -203,7 +203,7 @@ UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN 
 	//    包含的Ascii字符数不得超过ASCII_RSIZE_MAX。
 	if ((Flags & FORMAT_UNICODE) != 0)
 	{
-		if CONSTEXPR (RSIZE_MAX != 0)
+		if constexpr (RSIZE_MAX != 0)
 		{
 			SAFE_PRINT_CONSTRAINT_CHECK((StrnLenS((CHAR16*)Format, RSIZE_MAX + 1) <= RSIZE_MAX), 0);
 		}
@@ -213,7 +213,7 @@ UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN 
 	}
 	else
 	{
-		if CONSTEXPR (ASCII_RSIZE_MAX != 0)
+		if constexpr (ASCII_RSIZE_MAX != 0)
 		{
 			SAFE_PRINT_CONSTRAINT_CHECK((AsciiStrnLenS(Format, ASCII_RSIZE_MAX + 1) <= ASCII_RSIZE_MAX), 0);
 		}
@@ -381,7 +381,7 @@ UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN 
 			case 'p':
 				// 对于类型p，空格、+、0、L和l标志均无效。
 				Flags &= ~(PREFIX_BLANK | PREFIX_SIGN | PREFIX_ZERO | LONG_TYPE);
-				if CONSTEXPR (sizeof(VOID*) > 4)
+				if constexpr (sizeof(VOID*) > 4)
 				{
 					Flags |= LONG_TYPE;
 				}

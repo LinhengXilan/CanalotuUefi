@@ -19,7 +19,7 @@ EFI_STATUS EFIAPI _ModuleEntryPoint(IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TAB
 {
     EFI_STATUS  Status;
 
-    if CONSTEXPR (_gUefiDriverRevision != 0)
+    if constexpr (_gUefiDriverRevision != 0)
     {
         // 确保平台的EFI/UEFI规范版本不低于应用程序的EFI/UEFI规范版本。
         if (SystemTable->Hdr.Revision < _gUefiDriverRevision)

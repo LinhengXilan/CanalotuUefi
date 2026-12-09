@@ -1,8 +1,8 @@
 /** 
  * @file Include/Library/CanalotuPcdLib.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  * 
  * @brief 提供访问PCI配置空间的服务。\n
  *        这些函数使用默认的PCI配置访问方法执行PCI配置周期。\n
@@ -22,10 +22,14 @@
 
 #include <Uefi/UefiBaseType.h>
 
-INLINE CONSTEXPR UINT32 PcdUefiLibMaxPrintBufferSize = 255;
-INLINE CONSTEXPR UINT32 PcdMaximumUnicodeStringLength = 1000000;
-INLINE CONSTEXPR UINT32 PcdMaximumAsciiStringLength = 1000000;
+namespace Pcd
+{
+	inline constexpr UINT32 UefiLibMaxPrintBufferSize = 255;
+	inline constexpr UINT32 MaximumUnicodeStringLength = 1000000;
+	inline constexpr UINT32 MaximumAsciiStringLength = 1000000;
+}
 
-CONSTEXPR UINT32 PcdGet32(UINT32 pcd) { return pcd; }
+
+constexpr UINT32 PcdGet32(UINT32 pcd) { return pcd; }
 
 #endif

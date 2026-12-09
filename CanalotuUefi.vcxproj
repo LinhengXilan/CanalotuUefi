@@ -140,6 +140,7 @@
     <ClInclude Include="MdePkg\Include\Library\UefiBootServicesTableLib.h" />
     <ClInclude Include="MdePkg\Include\Library\UefiLib.h" />
     <ClInclude Include="MdePkg\Include\Protocol\DevicePath.h" />
+    <ClInclude Include="MdePkg\Include\Protocol\LoadedImage.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleFileSystem.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleTextIn.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleTextOut.h" />

@@ -1,8 +1,8 @@
 /**
  * @file Include/Library/PrintLib.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  *
  * @brief 提供将格式化字符串打印到缓冲区的服务。\n
  *        支持Unicode与ASCII字符串的所有组合。
@@ -154,15 +154,15 @@
  *       TIME最大长度          = 18\n
  *       示例："12/12/2006  12:12"
  */
-CONSTEXPR UINT8 MAXIMUM_VALUE_CHARACTERS = 38;
+constexpr UINT8 MAXIMUM_VALUE_CHARACTERS = 38;
 
 /**
  * @brief UnicodeValueToString()和AsciiValueToString()中使用的标志位掩码值。
  */
-CONSTEXPR UINTN LEFT_JUSTIFY = 0x01;
-CONSTEXPR UINTN COMMA_TYPE   = 0x08;
-CONSTEXPR UINTN PREFIX_ZERO  = 0x20;
-CONSTEXPR UINTN RADIX_HEX    = 0x80;
+constexpr UINTN LEFT_JUSTIFY = 0x01;
+constexpr UINTN COMMA_TYPE   = 0x08;
+constexpr UINTN PREFIX_ZERO  = 0x20;
+constexpr UINTN RADIX_HEX    = 0x80;
 
 /**
  * @brief 根据以NULL结尾的Unicode格式字符串和VA_LIST参数列表，在输出缓冲区中生成以NULL结尾的Unicode字符串。\n

@@ -1,8 +1,8 @@
 /**
  * @file Include/Protocol/SimpleTextIn.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  * 
  * @brief UEFI 2.0规范中的简单文本输入协议。\n
  *        对非常简单的输入设备（如键盘或串行终端）的抽象。
@@ -18,7 +18,6 @@
 #include <Uefi/UefiBaseType.h>
 
 inline constexpr EFI_GUID EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID = { 0x387477c1, 0x69c7, 0x11d2,{ 0x8e, 0x39, 0x0, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
-inline constexpr EFI_GUID SIMPLE_INPUT_PROTOCOL = EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID;
 
 /**
  * @brief 被按下的键的击键信息。
@@ -101,6 +100,6 @@ struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL
 	EFI_EVENT WaitForKey; ///< 与WaitForEvent()一起使用的事件，用于等待某个键可用。
 };
 
-extern EFI_GUID gEfiSimpleTextInProtocolGuid;
+inline EFI_GUID gEfiSimpleTextInProtocolGuid = EFI_SIMPLE_TEXT_INPUT_PROTOCOL_GUID;
 
 #endif

@@ -1,8 +1,8 @@
 /**
  * @file Include/ProcessorBind.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  *
  * @brief 处理器或编译器的特定定义和x64（Intel 64, AMD64）类型。
  *
@@ -87,12 +87,12 @@ using INTN = INT64;
 /**
  * @brief 最高位被置位的本机宽度值。
  */
-#define MAX_BIT 0x8000000000000000ull
+constexpr UINT64 MAX_BIT = 0x8000000000000000ull;
 
 /**
  * @brief 最高两位均被置位的本机宽度值。
  */
-#define MAX_2_BITS  0xC000000000000000ULL
+constexpr UINT64 MAX_2_BITS = 0xC000000000000000ull;
 
 #define EFIAPI __cdecl
 

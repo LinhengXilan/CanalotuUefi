@@ -1,8 +1,8 @@
 /**
  * @file Include/Protocol/SimpleTextOut.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  * 
  * @brief UEFI 2.0规范中的简单文本输出协议。\n
  *        对非常简单的基于文本的输出设备（如VGA文本模式或串行终端）进行抽象。\n
@@ -19,8 +19,6 @@
 #include <Uefi/UefiBaseType.h>
 
 inline constexpr EFI_GUID EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL_GUID = { 0x387477c2, 0x69c7, 0x11d2,{ 0x8e, 0x39, 0x0, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
-inline constexpr EFI_GUID SIMPLE_TEXT_OUTPUT_PROTOCOL = EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL_GUID;
-
 
 /* vvv 所需EFI Unicode方框绘制字符的定义 vvv */
 constexpr UINT16 BOXDRAW_HORIZONTAL                 = 0x2500;
@@ -97,7 +95,7 @@ constexpr UINT16 EFI_LIGHTCYAN    = EFI_CYAN | EFI_BRIGHT;
 constexpr UINT16 EFI_LIGHTRED     = EFI_RED | EFI_BRIGHT;
 constexpr UINT16 EFI_LIGHTMAGENTA = EFI_MAGENTA | EFI_BRIGHT;
 constexpr UINT16 EFI_YELLOW       = EFI_BROWN | EFI_BRIGHT;
-constexpr UINT16 EFI_WHITE = EFI_BLUE | EFI_GREEN | EFI_RED | EFI_BRIGHT;
+constexpr UINT16 EFI_WHITE        = EFI_BLUE | EFI_GREEN | EFI_RED | EFI_BRIGHT;
 
 /**
  * @brief 宏以原始形式接受颜色值，生成一个在单个字节中同时表示前景色和背景色的值。\n
@@ -281,6 +279,6 @@ struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL
 	EFI_SIMPLE_TEXT_OUTPUT_MODE* Mode; ///< 指向SIMPLE_TEXT_OUTPUT_MODE数据的指针。
 };
 
-extern EFI_GUID gEfiSimpleTextOutProtocolGuid;
+inline EFI_GUID gEfiSimpleTextOutProtocolGuid = EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL_GUID;
 
 #endif

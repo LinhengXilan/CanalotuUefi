@@ -12,7 +12,7 @@
 
 #include "PrintLibInternal.h"
 
-CONSTEXPR VOID ASSERT_UNICODE_BUFFER(CONST VOID* Buffer) { ASSERT((reinterpret_cast<UINTN>(Buffer) & 0x01) == 0); }
+constexpr VOID ASSERT_UNICODE_BUFFER(CONST VOID* Buffer) { ASSERT((reinterpret_cast<UINTN>(Buffer) & 0x01) == 0); }
 
 UINTN EFIAPI UnicodeVSPrint(OUT CHAR16* StartOfBuffer, IN UINTN BufferSize, IN CONST CHAR16* FormatString, IN VA_LIST Marker)
 {

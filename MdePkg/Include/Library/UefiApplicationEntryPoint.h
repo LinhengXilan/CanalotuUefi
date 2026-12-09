@@ -1,8 +1,8 @@
 /**
  * @file Include/Library/UefiApplicationEntrypoint.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  *
  * @brief UEFI应用程序的模块入口点库。
  *
@@ -16,7 +16,7 @@
 
 #include <Uefi.h>
 
-CONSTEXPR UINT32 _gUefiDriverRevision = EFI_2_70_SYSTEM_TABLE_REVISION;
+constexpr UINT32 _gUefiDriverRevision = EFI_2_70_SYSTEM_TABLE_REVISION;
 
 /**
  * @brief 自动生成的函数，用于调用模块所有依赖库的库构造函数。\n

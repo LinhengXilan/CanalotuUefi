@@ -1,8 +1,8 @@
 /**
  * @file Include/Library/DebugLib.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.7
+ * @date 2026-12-9
  *
  * @brief 提供向调试输出设备打印调试信息和断言信息的服务。\n
  *        Debug库通过宏和代码的组合支持调试打印和断言。\n
@@ -24,49 +24,49 @@
 /**
  * @brief 声明PcdDebugPrintErrorLevel和DebugPrint()的ErrorLevel参数所用的位。
  */
-CONSTEXPR UINT32 DEBUG_INIT          = 0x00000001;  ///< 初始化
-CONSTEXPR UINT32 DEBUG_WARN          = 0x00000002;  ///< 警告
-CONSTEXPR UINT32 DEBUG_LOAD          = 0x00000004;  ///< 加载事件
-CONSTEXPR UINT32 DEBUG_FS            = 0x00000008;  ///< EFI文件系统
-CONSTEXPR UINT32 DEBUG_POOL          = 0x00000010;  ///< 分配与释放（池）
-CONSTEXPR UINT32 DEBUG_PAGE          = 0x00000020;  ///< 分配与释放（页）
-CONSTEXPR UINT32 DEBUG_INFO          = 0x00000040;  ///< 信息性调试消息
-CONSTEXPR UINT32 DEBUG_DISPATCH      = 0x00000080;  ///< PEI/DXE/SMM调度器
-CONSTEXPR UINT32 DEBUG_VARIABLE      = 0x00000100;  ///< 变量
-CONSTEXPR UINT32 DEBUG_BM            = 0x00000400;  ///< 启动管理器
-CONSTEXPR UINT32 DEBUG_BLKIO         = 0x00001000;  ///< BlkIo驱动
-CONSTEXPR UINT32 DEBUG_NET           = 0x00004000;  ///< 网络I/O驱动
-CONSTEXPR UINT32 DEBUG_UNDI          = 0x00010000;  ///< UNDI驱动
-CONSTEXPR UINT32 DEBUG_LOADFILE      = 0x00020000;  ///< LoadFile
-CONSTEXPR UINT32 DEBUG_EVENT         = 0x00080000;  ///< 事件消息
-CONSTEXPR UINT32 DEBUG_GCD           = 0x00100000;  ///< 全局一致性数据库变更
-CONSTEXPR UINT32 DEBUG_CACHE         = 0x00200000;  ///< 内存区间可缓存性变更
-CONSTEXPR UINT32 DEBUG_VERBOSE       = 0x00400000;  ///< 可能显著影响启动性能的详细调试消息
-CONSTEXPR UINT32 DEBUG_MANAGEABILITY = 0x00800000;  ///< 与Redfish、IPMI、MCTP等模块相关的详细调试和负载可管理性消息
-CONSTEXPR UINT32 DEBUG_SECURITY      = 0x01000000;  ///< 与安全和安全硬件相关的消息，如TPM
-CONSTEXPR UINT32 DEBUG_PAGING        = 0x02000000;  ///< 页表更新（内存加密、页属性等）
-CONSTEXPR UINT32 DEBUG_ERROR         = 0x80000000;  ///< 错误
+constexpr UINT32 DEBUG_INIT          = 0x00000001;  ///< 初始化
+constexpr UINT32 DEBUG_WARN          = 0x00000002;  ///< 警告
+constexpr UINT32 DEBUG_LOAD          = 0x00000004;  ///< 加载事件
+constexpr UINT32 DEBUG_FS            = 0x00000008;  ///< EFI文件系统
+constexpr UINT32 DEBUG_POOL          = 0x00000010;  ///< 分配与释放（池）
+constexpr UINT32 DEBUG_PAGE          = 0x00000020;  ///< 分配与释放（页）
+constexpr UINT32 DEBUG_INFO          = 0x00000040;  ///< 信息性调试消息
+constexpr UINT32 DEBUG_DISPATCH      = 0x00000080;  ///< PEI/DXE/SMM调度器
+constexpr UINT32 DEBUG_VARIABLE      = 0x00000100;  ///< 变量
+constexpr UINT32 DEBUG_BM            = 0x00000400;  ///< 启动管理器
+constexpr UINT32 DEBUG_BLKIO         = 0x00001000;  ///< BlkIo驱动
+constexpr UINT32 DEBUG_NET           = 0x00004000;  ///< 网络I/O驱动
+constexpr UINT32 DEBUG_UNDI          = 0x00010000;  ///< UNDI驱动
+constexpr UINT32 DEBUG_LOADFILE      = 0x00020000;  ///< LoadFile
+constexpr UINT32 DEBUG_EVENT         = 0x00080000;  ///< 事件消息
+constexpr UINT32 DEBUG_GCD           = 0x00100000;  ///< 全局一致性数据库变更
+constexpr UINT32 DEBUG_CACHE         = 0x00200000;  ///< 内存区间可缓存性变更
+constexpr UINT32 DEBUG_VERBOSE       = 0x00400000;  ///< 可能显著影响启动性能的详细调试消息
+constexpr UINT32 DEBUG_MANAGEABILITY = 0x00800000;  ///< 与Redfish、IPMI、MCTP等模块相关的详细调试和负载可管理性消息
+constexpr UINT32 DEBUG_SECURITY      = 0x01000000;  ///< 与安全和安全硬件相关的消息，如TPM
+constexpr UINT32 DEBUG_PAGING        = 0x02000000;  ///< 页表更新（内存加密、页属性等）
+constexpr UINT32 DEBUG_ERROR         = 0x80000000;  ///< 错误
 
 /**
  * @brief 调试消息掩码位的别名。
  */
-CONSTEXPR UINT32 EFI_D_INIT     = DEBUG_INIT;
-CONSTEXPR UINT32 EFI_D_WARN     = DEBUG_WARN;
-CONSTEXPR UINT32 EFI_D_LOAD     = DEBUG_LOAD;
-CONSTEXPR UINT32 EFI_D_FS       = DEBUG_FS;
-CONSTEXPR UINT32 EFI_D_POOL     = DEBUG_POOL;
-CONSTEXPR UINT32 EFI_D_PAGE     = DEBUG_PAGE;
-CONSTEXPR UINT32 EFI_D_INFO     = DEBUG_INFO;
-CONSTEXPR UINT32 EFI_D_DISPATCH = DEBUG_DISPATCH;
-CONSTEXPR UINT32 EFI_D_VARIABLE = DEBUG_VARIABLE;
-CONSTEXPR UINT32 EFI_D_BM       = DEBUG_BM;
-CONSTEXPR UINT32 EFI_D_BLKIO    = DEBUG_BLKIO;
-CONSTEXPR UINT32 EFI_D_NET      = DEBUG_NET;
-CONSTEXPR UINT32 EFI_D_UNDI     = DEBUG_UNDI;
-CONSTEXPR UINT32 EFI_D_LOADFILE = DEBUG_LOADFILE;
-CONSTEXPR UINT32 EFI_D_EVENT    = DEBUG_EVENT;
-CONSTEXPR UINT32 EFI_D_VERBOSE  = DEBUG_VERBOSE;
-CONSTEXPR UINT32 EFI_D_ERROR    = DEBUG_ERROR;
+constexpr UINT32 EFI_D_INIT     = DEBUG_INIT;
+constexpr UINT32 EFI_D_WARN     = DEBUG_WARN;
+constexpr UINT32 EFI_D_LOAD     = DEBUG_LOAD;
+constexpr UINT32 EFI_D_FS       = DEBUG_FS;
+constexpr UINT32 EFI_D_POOL     = DEBUG_POOL;
+constexpr UINT32 EFI_D_PAGE     = DEBUG_PAGE;
+constexpr UINT32 EFI_D_INFO     = DEBUG_INFO;
+constexpr UINT32 EFI_D_DISPATCH = DEBUG_DISPATCH;
+constexpr UINT32 EFI_D_VARIABLE = DEBUG_VARIABLE;
+constexpr UINT32 EFI_D_BM       = DEBUG_BM;
+constexpr UINT32 EFI_D_BLKIO    = DEBUG_BLKIO;
+constexpr UINT32 EFI_D_NET      = DEBUG_NET;
+constexpr UINT32 EFI_D_UNDI     = DEBUG_UNDI;
+constexpr UINT32 EFI_D_LOADFILE = DEBUG_LOADFILE;
+constexpr UINT32 EFI_D_EVENT    = DEBUG_EVENT;
+constexpr UINT32 EFI_D_VERBOSE  = DEBUG_VERBOSE;
+constexpr UINT32 EFI_D_ERROR    = DEBUG_ERROR;
 
 /**
  * @brief 如果指定的错误级别已启用，则将调试消息打印到调试输出设备。

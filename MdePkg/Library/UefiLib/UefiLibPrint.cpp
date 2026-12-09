@@ -33,7 +33,7 @@ UINTN InternalPrint(IN CONST CHAR16* Format, IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL*
     ASSERT((reinterpret_cast<UINTN>(Format) & BIT0) == 0);
     ASSERT(Console != NULL);
 
-    CONSTEXPR UINTN BufferSize = (PcdGet32(PcdUefiLibMaxPrintBufferSize) + 1) * sizeof(CHAR16);
+    constexpr UINTN BufferSize = (PcdGet32(Pcd::UefiLibMaxPrintBufferSize) + 1) * sizeof(CHAR16);
 
     CHAR16* Buffer = static_cast<CHAR16*>(AllocatePool(BufferSize));
 
