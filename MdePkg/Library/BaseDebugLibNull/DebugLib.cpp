@@ -1,8 +1,8 @@
 /**
  * @file Library/BaseDebugLibNull/DebugLib.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
  * @brief 函数为空的Null基础调试库实例。
  *
@@ -13,12 +13,12 @@
 
 #include <Base.h>
 
-VOID EFIAPI DebugPrint(IN UINTN ErrorLevel, IN CONST CHAR8* Format,...)
+VOID EFIAPI DebugPrint(IN UINTN ErrorLevel, IN const CHAR8* Format,...)
 {
 
 }
 
-VOID EFIAPI DebugAssert(IN CONST CHAR8* FileName, IN UINTN LineNumber, IN CONST CHAR8* Description)
+VOID EFIAPI DebugAssert(IN const CHAR8* FileName, IN UINTN LineNumber, IN const CHAR8* Description)
 {
 
 }
@@ -33,7 +33,7 @@ BOOLEAN EFIAPI DebugPrintEnabled()
 	return FALSE;
 }
 
-BOOLEAN EFIAPI DebugPrintLevelEnabled(IN CONST UINTN ErrorLevel)
+BOOLEAN EFIAPI DebugPrintLevelEnabled(IN const UINTN ErrorLevel)
 {
 	return FALSE;
 }

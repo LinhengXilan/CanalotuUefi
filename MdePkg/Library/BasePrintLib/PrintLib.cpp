@@ -1,8 +1,8 @@
 /**
  * @file Library/BasePrintLib/PrintLib.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
  * @brief 基础打印库实例实现。
  *
@@ -12,9 +12,9 @@
 
 #include "PrintLibInternal.h"
 
-constexpr VOID ASSERT_UNICODE_BUFFER(CONST VOID* Buffer) { ASSERT((reinterpret_cast<UINTN>(Buffer) & 0x01) == 0); }
+constexpr VOID ASSERT_UNICODE_BUFFER(const VOID* Buffer) { ASSERT((reinterpret_cast<UINTN>(Buffer) & 0x01) == 0); }
 
-UINTN EFIAPI UnicodeVSPrint(OUT CHAR16* StartOfBuffer, IN UINTN BufferSize, IN CONST CHAR16* FormatString, IN VA_LIST Marker)
+UINTN EFIAPI UnicodeVSPrint(OUT CHAR16* StartOfBuffer, IN UINTN BufferSize, IN const CHAR16* FormatString, IN VA_LIST Marker)
 {
 	ASSERT_UNICODE_BUFFER(StartOfBuffer);
 	ASSERT_UNICODE_BUFFER(FormatString);

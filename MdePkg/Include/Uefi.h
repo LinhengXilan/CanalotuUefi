@@ -1,8 +1,8 @@
 /**
  * @file Include/Uefi.h
  * @author LinhengXilan
- * @version 0.0.0.7
- * @date 2026-12-9
+ * @version 0.0.0.8
+ * @date 2026-12-13
  * 
  * @brief MdePkg中UEFI、UEFI_APPLICATION类型模块的根包含文件。
  *        这是UEFI和UEFI_APPLICATION类型的任意模块的包含文件。
@@ -24,7 +24,7 @@ namespace CanalotuUefiVersion
 	inline constexpr UINT64 Major = 0;
 	inline constexpr UINT64 Minor = 0;
 	inline constexpr UINT64 Patch = 0;
-	inline constexpr UINT64 Build = 7;
+	inline constexpr UINT64 Build = 8;
 }
 
 #endif

@@ -1,11 +1,11 @@
 /**
  * @file Include/Uefi/UefiSpec.h
  * @author LinhengXilan
- * @version 0.0.0.7
- * @date 2026-12-9
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
- * @brief 支撑UEFI的包含文件。\n
- *        此包含文件必须包含UEFI 2.7规范中定义的内容。\n
+ * @brief 支撑UEFI的包含文件。
+ *        此包含文件必须包含UEFI 2.7规范中定义的内容。
  *        如果UEFI 2.7规范中定义了某个代码构造，则必须通过此包含文件将其包含在内。
  *  
  * @copyright Copyright (c) 2006 - 2021, Intel Corporation. All rights reserved.<BR>
@@ -1077,7 +1077,7 @@ using EFI_SET_MEM = VOID(EFIAPI*)(IN VOID* Buffer, IN UINTN Size, IN UINT8 Value
  * @retval EFI_INVALID_PARAMETER 一个或多个参数无效。
  * @retval EFI_OUT_OF_RESOURCES  无法分配事件。
  */
-using EFI_CREATE_EVENT_EX = EFI_STATUS(EFIAPI*)(IN UINT32 Type, IN EFI_TPL NotifyTpl, IN EFI_EVENT_NOTIFY NotifyFunction OPTIONAL, IN CONST VOID* NotifyContext OPTIONAL, IN CONST EFI_GUID* EventGroup OPTIONAL, OUT EFI_EVENT* Event);
+using EFI_CREATE_EVENT_EX = EFI_STATUS(EFIAPI*)(IN UINT32 Type, IN EFI_TPL NotifyTpl, IN EFI_EVENT_NOTIFY NotifyFunction OPTIONAL, IN const VOID* NotifyContext OPTIONAL, IN const EFI_GUID* EventGroup OPTIONAL, OUT EFI_EVENT* Event);
 
 /**
  * @brief EFI系统表。

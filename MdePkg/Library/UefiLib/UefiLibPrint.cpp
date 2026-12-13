@@ -1,8 +1,8 @@
 /**
  * @file Library/UefiLib/UefiLibPrint.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
  * @brief Mde UEFI库API实现。\n
  *        输出到EFI_SYSTEM_TABLE中定义的StdErr或ConOut。
@@ -27,7 +27,7 @@
  *
  * @return 产生的输出缓冲区中的Unicode字符数，不包括NULL终止符。
  */
-UINTN InternalPrint(IN CONST CHAR16* Format, IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* Console, IN VA_LIST Marker)
+UINTN InternalPrint(IN const CHAR16* Format, IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* Console, IN VA_LIST Marker)
 {
     ASSERT(Format != NULL);
     ASSERT((reinterpret_cast<UINTN>(Format) & BIT0) == 0);
@@ -56,7 +56,7 @@ UINTN InternalPrint(IN CONST CHAR16* Format, IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL*
     return Return;
 }
 
-UINTN EFIAPI Print(IN CONST CHAR16* Format, ...)
+UINTN EFIAPI Print(IN const CHAR16* Format, ...)
 {
     VA_LIST Marker;
     VA_START(Marker, Format);

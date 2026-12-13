@@ -131,6 +131,7 @@
   <ItemGroup>
     <ClInclude Include="MdePkg\Include\Base.h" />
     <ClInclude Include="MdePkg\Include\Guid\FileInfo.h" />
+    <ClInclude Include="MdePkg\Include\IndustryStandard\PeImage.h" />
     <ClInclude Include="MdePkg\Include\Library\BaseLib.h" />
     <ClInclude Include="MdePkg\Include\Library\CanalotuPcdLib.h" />
     <ClInclude Include="MdePkg\Include\Library\DebugLib.h" />

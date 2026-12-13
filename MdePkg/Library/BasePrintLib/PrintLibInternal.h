@@ -1,8 +1,8 @@
 /**
  * @file Library/BasePrintLib/PrintLibInternal.h
  * @author LinhengXilan
- * @version 0.0.0.6
- * @date 2026-12-8
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
  * @brief 基础打印库实例的内部函数定义。
  *
@@ -83,7 +83,7 @@ CHAR8* BasePrintLibValueToString(IN OUT CHAR8* Buffer, IN INT64 Value, IN UINTN 
  *
  * @return 打印的字符数。
  */
-UINTN EFIAPI BasePrintLibSPrint(OUT CHAR8* StartOfBuffer, IN UINTN BufferSize, IN UINTN Flags, IN CONST CHAR8* FormatString, ...);
+UINTN EFIAPI BasePrintLibSPrint(OUT CHAR8* StartOfBuffer, IN UINTN BufferSize, IN UINTN Flags, IN const CHAR8* FormatString, ...);
 
 /**
  * @brief 将字符放入Buffer的内部函数。\n
@@ -118,6 +118,6 @@ CHAR8* BasePrintLibFillBuffer(OUT CHAR8* Buffer, IN CHAR8* EndBuffer, IN INTN Le
  * @return 打印的字符数，不包括Null终止符。\n
  *         如果设置了COUNT_ONLY_NO_PRINT，返回值相同，但不修改Buffer。
  */
-UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN Flags, IN CONST CHAR8* Format, IN VA_LIST VaListMarker OPTIONAL, IN BASE_LIST BaseListMarker OPTIONAL);
+UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN Flags, IN const CHAR8* Format, IN VA_LIST VaListMarker OPTIONAL, IN BASE_LIST BaseListMarker OPTIONAL);
 
 #endif

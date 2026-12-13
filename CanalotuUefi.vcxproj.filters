@@ -87,6 +87,9 @@
     <ClInclude Include="MdePkg\Include\Protocol\LoadedImage.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="MdePkg\Include\IndustryStandard\PeImage.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="MdePkg\Library\UefiLib\UefiLibPrint.cpp">

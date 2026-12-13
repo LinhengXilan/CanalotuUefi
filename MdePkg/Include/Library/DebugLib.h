@@ -1,16 +1,16 @@
 /**
  * @file Include/Library/DebugLib.h
  * @author LinhengXilan
- * @version 0.0.0.7
- * @date 2026-12-9
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
- * @brief 提供向调试输出设备打印调试信息和断言信息的服务。\n
- *        Debug库通过宏和代码的组合支持调试打印和断言。\n
+ * @brief 提供向调试输出设备打印调试信息和断言信息的服务。
+ *        Debug库通过宏和代码的组合支持调试打印和断言。
  *        Debug库可以开启和关闭，从而使调试代码不会增加映像的大小。
  *
- * @note 注意，引入了一个名为MDEPKG_NDEBUG的保留宏，其目的是在编译器优化被禁用时减小体积。\n
- *       如果定义了MDEPKG_NDEBUG，则由它包裹的调试和断言相关宏均为NULL实现。\n
- *       定义MDEPKG_NDEBUG后所使用的宏实现，依赖于这样一个事实：直接不可达的代码会被裁剪掉，即使在编译器优化被禁用的情况下也是如此（这一点已被受支持编译器上的生成代码大小测试所证实）。\n
+ * @note 注意，引入了一个名为MDEPKG_NDEBUG的保留宏，其目的是在编译器优化被禁用时减小体积。
+ *       如果定义了MDEPKG_NDEBUG，则由它包裹的调试和断言相关宏均为NULL实现。
+ *       定义MDEPKG_NDEBUG后所使用的宏实现，依赖于这样一个事实：直接不可达的代码会被裁剪掉，即使在编译器优化被禁用的情况下也是如此（这一点已被受支持编译器上的生成代码大小测试所证实）。
  *       在直接不可达的代码中消耗其参数，这种实现方式的优势在于：编译器能够理解这一点，因此当MDEPKG_NDEBUG被定义时，对于那些原本会因宏定义完全为空而变成未使用的变量，编译器不会再发出警告。
  *
  * @copyright Copyright (c) 2006 - 2020, Intel Corporation. All rights reserved.<BR>
@@ -78,7 +78,7 @@ constexpr UINT32 EFI_D_ERROR    = DEBUG_ERROR;
  * @param [in] Format     要打印的调试消息的格式字符串。
  * @param [in] ...        可变参数列表，其内容根据Format指定的格式字符串进行访问。
  */
-VOID EFIAPI DebugPrint(IN UINTN ErrorLevel, IN CONST CHAR8* Format, ...);
+VOID EFIAPI DebugPrint(IN UINTN ErrorLevel, IN const CHAR8* Format, ...);
 
 /**
  * @brief 源文件行号。\n
@@ -121,7 +121,7 @@ VOID EFIAPI DebugPrint(IN UINTN ErrorLevel, IN CONST CHAR8* Format, ...);
  * @param [in] LineNumber  产生断言条件的源文件中的行号。
  * @param [in] Description 指向断言条件描述的指针。
  */
-VOID EFIAPI DebugAssert(IN CONST CHAR8* FileName, IN UINTN LineNumber, IN CONST CHAR8* Description);
+VOID EFIAPI DebugAssert(IN const CHAR8* FileName, IN UINTN LineNumber, IN const CHAR8* Description);
 
 /**
  * @brief 如果ASSERT()宏已启用，则返回TRUE。\n
@@ -150,7 +150,7 @@ BOOLEAN EFIAPI DebugPrintEnabled();
  * @retval TRUE  当前ErrorLevel受支持。
  * @retval FALSE 当前ErrorLevel不受支持。
  */
-BOOLEAN EFIAPI DebugPrintLevelEnabled(IN CONST UINTN ErrorLevel);
+BOOLEAN EFIAPI DebugPrintLevelEnabled(IN const UINTN ErrorLevel);
 
 #define _ASSERT(Expression) DebugAssert(__FILE__, DEBUG_LINE_NUMBER, DEBUG_EXPRESSION_STRING (Expression))
 
@@ -243,7 +243,7 @@ BOOLEAN EFIAPI DebugPrintLevelEnabled(IN CONST UINTN ErrorLevel);
 	{																							\
 		if (DebugAssertEnabled())																\
 		{																						\
-			if (EFI_ERROR(StatusParameter))													\
+			if (EFI_ERROR(StatusParameter))														\
 			{																					\
 				DEBUG((DEBUG_ERROR, "\nASSERT_EFI_ERROR (Status = %r)\n", StatusParameter));	\
 				_ASSERT(!EFI_ERROR(StatusParameter));											\

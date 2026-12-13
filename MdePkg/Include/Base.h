@@ -1,8 +1,8 @@
 /**
  * @file Include/Base.h
  * @author LinhengXilan
- * @version 0.0.0.7
- * @date 2026-12-9
+ * @version 0.0.0.8
+ * @date 2026-12-13
  * 
  * @brief MdePkg中base类型模块的根包含文件。
  *        这是任何base类型模块的包含文件。
@@ -49,16 +49,6 @@ struct GUID
 };
 
 /**
- * @brief 基准是只读的。
- */
-#define CONST const
-
-/**
- * @brief 基准的作用域为当前文件或函数。
- */
-#define STATIC static
-
-/**
  * @brief 未声明类型。
  */
 using VOID = void;
@@ -86,7 +76,7 @@ constexpr BOOLEAN TRUE = 1 == 1;
 
 /**
  * @brief 布尔假值。\n
- *        UEFI规范将此值定义为1，但此形式更具可移植性。
+ *        UEFI规范将此值定义为0，但此形式更具可移植性。
  */
 constexpr BOOLEAN FALSE = 0 == 1;
 
@@ -277,7 +267,7 @@ using RETURN_STATUS = UINTN;
  *
  * @return 将StatusCode的最高位置位后得到的值。
  */
-constexpr RETURN_STATUS ENCODE_ERROR(CONST UINT64 StatusCode) { return MAX_BIT | StatusCode; }
+constexpr RETURN_STATUS ENCODE_ERROR(const UINT64 StatusCode) { return MAX_BIT | StatusCode; }
 
 /**
  * @brief 生成一个最高位被清零的RETURN_STATUS警告码。
@@ -287,7 +277,7 @@ constexpr RETURN_STATUS ENCODE_ERROR(CONST UINT64 StatusCode) { return MAX_BIT |
  *
  * @return StatusCode的最高位被清零后的值。
  */
-constexpr RETURN_STATUS ENCODE_WARNING(CONST UINT64 StatusCode) { return StatusCode; }
+constexpr RETURN_STATUS ENCODE_WARNING(const UINT64 StatusCode) { return StatusCode; }
 
 /**
  * @brief 判断指定的RETURN_STATUS状态码是否为错误码。
@@ -514,7 +504,7 @@ constexpr RETURN_STATUS RETURN_WARN_RESET_REQUIRED = ENCODE_WARNING(7);
  *
  * @return 由A和B指定的两个ASCII字符构造的16位值。
  */
-#define SIGNATURE_16(A, B) ((A) | (B << 8))
+constexpr UINT16 SIGNATURE_16(UINT8 A, UINT8 B) { return static_cast<UINT16>(A | (B << 8)); }
 
 /**
  * @brief 返回由4个ASCII字符构造的32位签名。\n
@@ -527,7 +517,7 @@ constexpr RETURN_STATUS RETURN_WARN_RESET_REQUIRED = ENCODE_WARNING(7);
  *
  * @return 由A、B、C和D指定的四个ASCII字符构造的32位值。
  */
-#define SIGNATURE_32(A, B, C, D) (SIGNATURE_16(A, B) | (SIGNATURE_16(C, D) << 16))
+constexpr UINT32 SIGNATURE_32(UINT8 A, UINT8 B, UINT8 C, UINT8 D) { return static_cast<UINT32>(SIGNATURE_16(A, B) | (SIGNATURE_16(C, D) << 16)); }
 
 /**
  * @brief 返回由8个ASCII字符构造的64位签名。\n
@@ -544,6 +534,6 @@ constexpr RETURN_STATUS RETURN_WARN_RESET_REQUIRED = ENCODE_WARNING(7);
  *
  * @return 由A、B、C、D、E、F、G和H指定的八个ASCII字符构造的64位值。
  */
-#define SIGNATURE_64(A, B, C, D, E, F, G, H) (SIGNATURE_32(A, B, C, D) | ((UINT64)(SIGNATURE_32(E, F, G, H)) << 32))
+constexpr UINT64 SIGNATURE_64(UINT8 A, UINT8 B, UINT8 C, UINT8 D, UINT8 E, UINT8 F, UINT8 G, UINT8 H) { return SIGNATURE_32(A, B, C, D) | (static_cast<UINT64>(SIGNATURE_32(E, F, G, H)) << 32); }
 
 #endif

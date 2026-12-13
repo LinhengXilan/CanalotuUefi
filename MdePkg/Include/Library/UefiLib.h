@@ -1,14 +1,14 @@
 /**
  * @file Include/Library/UefiLib.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
- * @brief 为常见的UEFI操作提供库函数。仅适用于DXE和UEFI模块类型。\n
- *        UEFI库提供的函数和宏可简化UEFI驱动和UEFI应用程序的开发。\n
+ * @brief 为常见的UEFI操作提供库函数。仅适用于DXE和UEFI模块类型。
+ *        UEFI库提供的函数和宏可简化UEFI驱动和UEFI应用程序的开发。
  *        这些函数和宏有助于管理EFI事件、利用EFI任务优先级级别（TPL）构建简单的锁、安装EFI驱动模型相关协议、管理UEFI驱动的Unicode字符串表，以及在控制台输出设备和标准错误设备上打印消息。
  *
- * @note 注意，引入了一个名为MDEPKG_NDEBUG的保留宏，其目的是在编译器优化被禁用时减小体积。\n
+ * @note 注意，引入了一个名为MDEPKG_NDEBUG的保留宏，其目的是在编译器优化被禁用时减小体积。
  *       如果定义了MDEPKG_NDEBUG，则由它包裹的调试和断言相关宏均为NULL实现。
  *
  * @copyright Copyright (c) 2019, NVIDIA Corporation. All rights reserved.
@@ -35,6 +35,6 @@
  *
  * @return 打印到ConOut的Unicode字符数。
  */
-UINTN EFIAPI Print(IN CONST CHAR16* Format, ...);
+UINTN EFIAPI Print(IN const CHAR16* Format, ...);
 
 #endif

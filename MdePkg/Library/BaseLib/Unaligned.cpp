@@ -1,8 +1,8 @@
 /** 
  * @file Library/BaseLib/Unaligned.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  * 
  * @brief BaseLib的非对齐访问函数。
  *
@@ -22,14 +22,14 @@ union MISALIGNED
 };
 #pragma pack()
 
-UINT16 EFIAPI ReadUnaligned16(IN CONST VOID* Buffer)
+UINT16 EFIAPI ReadUnaligned16(IN const VOID* Buffer)
 {
 	ASSERT(Buffer != NULL);
-	return static_cast<CONST MISALIGNED*>(Buffer)->Val16;
+	return static_cast<const MISALIGNED*>(Buffer)->Val16;
 }
 
-UINT32 EFIAPI ReadUnaligned32(IN CONST VOID* Buffer)
+UINT32 EFIAPI ReadUnaligned32(IN const VOID* Buffer)
 {
 	ASSERT(Buffer != NULL);
-	return static_cast<CONST MISALIGNED*>(Buffer)->Val32;
+	return static_cast<const MISALIGNED*>(Buffer)->Val32;
 }

@@ -1,8 +1,8 @@
 /**
  * @file Include/Library/BaseLib.h
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  * 
  * @brief 提供字符串函数、链表函数、数学函数、同步函数、文件路径函数以及CPU架构相关函数。
  *
@@ -36,7 +36,7 @@
  * @retval MaxSize  如果String的前MaxSize个字符中没有空字符。
  * @return 出现在结尾空字符之前的字符数量。
  */
-UINTN EFIAPI StrnLenS(IN CONST CHAR16* String, IN UINTN MaxSize);
+UINTN EFIAPI StrnLenS(IN const CHAR16* String, IN UINTN MaxSize);
 
 /**
  * @brief 返回以Null结尾的ASCII字符串的长度。\n
@@ -49,7 +49,7 @@ UINTN EFIAPI StrnLenS(IN CONST CHAR16* String, IN UINTN MaxSize);
  * @retval MaxSize  如果String的前MaxSize个字符中没有空字符。
  * @return 出现在结尾空字符之前的字符数量。
  */
-UINTN EFIAPI AsciiStrnLenS(IN CONST CHAR8* String, IN UINTN MaxSize);
+UINTN EFIAPI AsciiStrnLenS(IN const CHAR8* String, IN UINTN MaxSize);
 
 /**
  * @brief 将一个64位无符号整数除以一个32位无符号整数，并生成一个64位无符号结果和一个可选的32位无符号余数。\n
@@ -78,7 +78,7 @@ UINT64 EFIAPI DivU64x32Remainder(IN UINT64 Dividend, IN UINT32 Divisor, OUT UINT
  *
  * @return 从Buffer读取的16位值。
  */
-UINT16 EFIAPI ReadUnaligned16(IN CONST VOID* Buffer);
+UINT16 EFIAPI ReadUnaligned16(IN const VOID* Buffer);
 
 /**
  * @brief 从可能未对齐的内存中读取一个32位值。\n
@@ -91,6 +91,6 @@ UINT16 EFIAPI ReadUnaligned16(IN CONST VOID* Buffer);
  *
  * @return 从Buffer读取的32位值。
  */
-UINT32 EFIAPI ReadUnaligned32(IN CONST VOID* Buffer);
+UINT32 EFIAPI ReadUnaligned32(IN const VOID* Buffer);
 
 #endif

@@ -1,8 +1,8 @@
 /**
  * @file Library/BaseLib/SafeString.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  * 
  * @brief 安全字符串函数。
  *
@@ -13,7 +13,7 @@
 
 #include "BaseLibInternals.h"
 
-UINTN EFIAPI StrnLenS(IN CONST CHAR16* String, IN UINTN MaxSize)
+UINTN EFIAPI StrnLenS(IN const CHAR16* String, IN UINTN MaxSize)
 {
     ASSERT((reinterpret_cast<UINTN>(String) & BIT0) == 0);
     // 如果String为空指针或MaxSize为0，则StrnLenS函数返回0。
@@ -36,7 +36,7 @@ UINTN EFIAPI StrnLenS(IN CONST CHAR16* String, IN UINTN MaxSize)
     return Length;
 }
 
-UINTN EFIAPI AsciiStrnLenS(IN CONST CHAR8* String, IN UINTN MaxSize)
+UINTN EFIAPI AsciiStrnLenS(IN const CHAR8* String, IN UINTN MaxSize)
 {
     // 如果String为空指针或MaxSize为0，则AsciiStrnLenS函数返回0。
     if (String == NULL || MaxSize == 0) {

@@ -1,8 +1,8 @@
 /**
  * @file Include/Library/PrintLib.h
  * @author LinhengXilan
- * @version 0.0.0.7
- * @date 2026-12-9
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
  * @brief 提供将格式化字符串打印到缓冲区的服务。\n
  *        支持Unicode与ASCII字符串的所有组合。
@@ -191,6 +191,6 @@ constexpr UINTN RADIX_HEX    = 0x80;
  *
  * @return 返回生成的输出缓冲区中的Unicode字符数，不包括NULL终止符。
  */
-UINTN EFIAPI UnicodeVSPrint(OUT CHAR16* StartOfBuffer, IN UINTN BufferSize, IN CONST CHAR16* FormatString, IN VA_LIST Marker);
+UINTN EFIAPI UnicodeVSPrint(OUT CHAR16* StartOfBuffer, IN UINTN BufferSize, IN const CHAR16* FormatString, IN VA_LIST Marker);
 
 #endif

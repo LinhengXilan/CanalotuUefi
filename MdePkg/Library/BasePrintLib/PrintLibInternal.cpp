@@ -1,8 +1,8 @@
 /**
  * @file Library/BasePrintLib/PrintLibInternal.cpp
  * @author LinhengXilan
- * @version 0.0.0.2
- * @date 2026-12-5
+ * @version 0.0.0.8
+ * @date 2026-12-13
  *
  * @brief 打印库内部工作函数。
  *
@@ -103,7 +103,7 @@ CHAR8* BasePrintLibValueToString(IN OUT CHAR8* Buffer, IN INT64 Value, IN UINTN 
 	return Buffer;
 }
 
-UINTN EFIAPI BasePrintLibSPrint(OUT CHAR8* StartOfBuffer, IN UINTN BufferSize, IN UINTN Flags, IN CONST CHAR8* FormatString, ...)
+UINTN EFIAPI BasePrintLibSPrint(OUT CHAR8* StartOfBuffer, IN UINTN BufferSize, IN UINTN Flags, IN const CHAR8* FormatString, ...)
 {
 	VA_LIST Marker;
 	VA_START(Marker, FormatString);
@@ -127,7 +127,7 @@ CHAR8* BasePrintLibFillBuffer(OUT CHAR8* Buffer, IN CHAR8* EndBuffer, IN INTN Le
 	return Buffer;
 }
 
-UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN Flags, IN CONST CHAR8* Format, IN VA_LIST VaListMarker OPTIONAL, IN BASE_LIST BaseListMarker OPTIONAL)
+UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN Flags, IN const CHAR8* Format, IN VA_LIST VaListMarker OPTIONAL, IN BASE_LIST BaseListMarker OPTIONAL)
 {
 	CHAR8* OriginalBuffer;
 	CHAR8* EndBuffer;
@@ -139,7 +139,7 @@ UINTN BasePrintLibSPrintMarker(OUT CHAR8* Buffer, IN UINTN BufferSize, IN UINTN 
 	UINTN Width;
 	UINTN Precision;
 	INT64 Value;
-	CONST CHAR8* ArgumentString;
+	const CHAR8* ArgumentString;
 	UINTN Character;
 	GUID* TmpGuid;
 	TIME* TmpTime;
