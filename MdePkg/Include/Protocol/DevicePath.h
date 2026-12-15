@@ -18,6 +18,8 @@
 
 #include <Uefi/UefiBaseType.h>
 
+constexpr EFI_GUID EFI_DEVICE_PATH_PROTOCOL_GUID = { 0x9576e91, 0x6d3f, 0x11d2,{ 0x8e, 0x39, 0x0, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
+
 #pragma pack(1)
 
 /**
@@ -40,5 +42,7 @@ struct EFI_DEVICE_PATH_PROTOCOL
 };
 
 #pragma pack()
+
+inline EFI_GUID gEfiDevicePathProtocolGuid = EFI_DEVICE_PATH_PROTOCOL_GUID;
 
 #endif

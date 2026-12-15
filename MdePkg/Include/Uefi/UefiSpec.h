@@ -30,9 +30,9 @@
  */
 struct EFI_TIME_CAPABILITIES
 {
-	UINT32 Resolution; ///< 提供实时时钟设备的报告分辨率，单位为每秒计数。
+	UINT32 Resolution; ///< 提供实时时钟设备的报告分辨率，单位为每秒计数。\n
                       ///< 对于普通PC-AT CMOS实时时钟（RTC）设备，该值应为1 Hz（即1），表示该设备仅以1秒的分辨率报告时间。
-	UINT32 Accuracy; ///< 实时时钟的计时精度，单位为百万分之一（ppm）。
+	UINT32 Accuracy; ///< 实时时钟的计时精度，单位为百万分之一（ppm）。\n
                      ///< 对于精度为50 ppm的时钟，此字段的值应为50000000。
 	BOOLEAN SetToZero; ///< TRUE表示时间设置操作会将设备时间清零到分辨率报告级别以下。\n
                        ///< FALSE表示在设置时间时，设备分辨率级别以下的状态未被清除。\n

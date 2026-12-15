@@ -17,7 +17,7 @@
 
 EFI_STATUS EFIAPI _ModuleEntryPoint(IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE* SystemTable)
 {
-    EFI_STATUS  Status;
+    EFI_STATUS Status;
 
     if constexpr (_gUefiDriverRevision != 0)
     {
