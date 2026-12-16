@@ -45,7 +45,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</OutDir>
+    <OutDir>$(SolutionDir)Binary\</OutDir>
     <IntDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</IntDir>
     <IncludePath />
     <ExternalIncludePath />
@@ -54,7 +54,7 @@
     <LibraryWPath />
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</OutDir>
+    <OutDir>$(SolutionDir)Binary\</OutDir>
     <IntDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</IntDir>
     <IncludePath />
     <ExternalIncludePath />
@@ -141,6 +141,7 @@
     <ClInclude Include="MdePkg\Include\Library\UefiBootServicesTableLib.h" />
     <ClInclude Include="MdePkg\Include\Library\UefiLib.h" />
     <ClInclude Include="MdePkg\Include\Protocol\DevicePath.h" />
+    <ClInclude Include="MdePkg\Include\Protocol\GraphicsOutput.h" />
     <ClInclude Include="MdePkg\Include\Protocol\LoadedImage.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleFileSystem.h" />
     <ClInclude Include="MdePkg\Include\Protocol\SimpleTextIn.h" />
