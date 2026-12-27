@@ -1,8 +1,8 @@
 /**
  * @file Include/Library/BaseLib.h
  * @author LinhengXilan
- * @version 0.0.0.8
- * @date 2026-12-13
+ * @version 0.0.0.10
+ * @date 2026-12-27
  * 
  * @brief 提供字符串函数、链表函数、数学函数、同步函数、文件路径函数以及CPU架构相关函数。
  *
@@ -92,5 +92,20 @@ UINT16 EFIAPI ReadUnaligned16(IN const VOID* Buffer);
  * @return 从Buffer读取的32位值。
  */
 UINT32 EFIAPI ReadUnaligned32(IN const VOID* Buffer);
+
+/* vvv 汇编函数入口 vvv */
+extern "C"
+{
+	/**
+	 * @brief Reads the current value of Time Stamp Counter (TSC).
+	 *
+	 * @note Reads and returns the current value of TSC.\n
+	 *       This function is only available on IA-32 and x64.
+	 *
+	 * @return The current value of TSC
+	 *
+	 */
+	UINT64 EFIAPI AsmReadTsc();
+}
 
 #endif
